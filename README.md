@@ -382,17 +382,4 @@ To validate statistical robustness without violating patient privacy, the engine
 
 ---
 
-## 📄 License & Citation
 
-If you reference this work, codebase, or the Twin-State Bayesian Evidence Engine in your research, please cite:
-
-```bibtex
-@article{basava2026twinstate,
-  title={Twin-State Bayesian Evidence Engine for Personalized Ingredient-Level Food-Symptom Correlation with Explainable RAG-Grounded Recommendations},
-  author={Basava, S. H.},
-  journal={Department of Computer Science & Engineering, Ramaiah Institute of Technology},
-  year={2026}
-}
-```
-
-Distributed under the **MIT License**. Created by [Basava S H](mailto:basavabasava5585@gmail.com).
