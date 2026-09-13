@@ -24,6 +24,7 @@ The manuscript has been submitted for peer review to an IEEE Conference.
 
 ![IEEE Initial Submission Confirmation](./iee_initial_submission.jpg)
 
+![IEEE Submission_Status](./iee_admin.jpg)
 ---
 
 ## 📸 System Showcase
