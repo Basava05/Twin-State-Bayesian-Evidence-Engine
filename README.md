@@ -19,10 +19,13 @@ This repository contains the complete implementation, database pipelines, Bayesi
 > **Affiliation**: Department of Computer Science & Engineering, Ramaiah Institute of Technology, Bengaluru, India  
 > **Contact**: `basavabasava5585@gmail.com`  
 
-### 🏆 IEEE Initial Submission
+### IEEE Initial Submission
 The manuscript has been submitted for peer review to an IEEE Conference.
 
 ![IEEE Initial Submission Confirmation](./iee_initial_submission.jpg)
+
+### IEEE Initial Submission Status
+Awaiting for Associate Editor (AE) Assignment.
 
 ![IEEE Submission_Status](./iee_admin.jpg)
 ---
