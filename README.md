@@ -2,7 +2,7 @@
 
 > **Twin-State Bayesian Evidence Engine for Personalized Ingredient-Level Food-Symptom Correlation with Explainable RAG-Grounded Recommendations**
 
-[![IEEE Paper Submitted](https://img.shields.io/badge/IEEE-Paper_Submitted-00629B?style=for-the-badge&logo=ieee&logoColor=white)](#-research--academic-publication)
+[![IEEE Initial_submit](https://img.shields.io/badge/IEEE-Paper_Submitted-00629B?style=for-the-badge&logo=ieee&logoColor=white)](#-research--academic-publication)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.111.0-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14_App_Router-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-7.0_%7C_Beanie-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
