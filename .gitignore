@@ -1,0 +1,56 @@
+# Virtual Environments & Python Cache
+.venv/
+*/.venv/
+venv/
+*/venv/
+env/
+__pycache__/
+*/__pycache__/
+*/*/__pycache__/
+*/*/*/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environment Variables & Credentials (CRITICAL)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Node.js & Frontend Build Outputs
+node_modules/
+*/node_modules/
+.next/
+*/.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Crash Dumps & System Artifacts
+*.stackdump
+.DS_Store
+Thumbs.db
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Internal Planning & Development Documents (Excluded from GitHub)
+task.md
+walkthrough.md
+implementation_plan.md
+project_overview.md
+architecture_diagram.md
+IEEE_Paper_GutHealthTracker.docx
+synthetic_10_users.json
+
+# Logs
+*.log
+logs/

@@ -1,0 +1,164 @@
+id,ingredient_name,category,energy_kcal,protein_g,fat_g,carbohydrate_g,fibre_g
+ING001,Rice,cereal,345,6.8,0.5,78.2,0.2
+ING002,Wheat Flour,cereal,341,12.1,1.7,71.2,1.2
+ING003,Urad Dal,legume,347,24.0,1.4,59.6,0.9
+ING004,Toor Dal,legume,343,22.3,1.7,57.6,1.5
+ING005,Chana Dal,legume,360,20.1,5.3,59.8,3.9
+ING006,Moong Dal,legume,347,24.5,1.2,59.9,0.8
+ING007,Masoor Dal,legume,343,25.1,0.7,59.0,0.7
+ING008,Potato,vegetable,97,1.6,0.1,22.6,0.4
+ING009,Onion,vegetable,50,1.2,0.1,11.0,0.6
+ING010,Tomato,vegetable,20,0.9,0.2,3.6,0.6
+ING011,Green Chilli,vegetable,43,2.9,0.6,6.7,1.0
+ING012,Ginger,spice,72,1.8,0.8,12.3,1.1
+ING013,Garlic,spice,145,6.3,0.1,29.8,0.8
+ING014,Turmeric,spice,349,6.3,5.1,69.4,2.6
+ING015,Cumin Seeds,spice,375,17.8,22.3,44.2,10.5
+ING016,Mustard Seeds,spice,508,24.9,30.2,34.9,5.7
+ING017,Curry Leaves,herb,108,6.1,1.0,18.7,6.4
+ING018,Coriander Leaves,herb,44,3.3,0.6,6.3,1.2
+ING019,Salt,condiment,0,0.0,0.0,0.0,0.0
+ING020,Groundnut Oil,oil,884,0.0,100.0,0.0,0.0
+ING021,Coconut Oil,oil,884,0.0,100.0,0.0,0.0
+ING022,Ghee,dairy,900,0.0,100.0,0.0,0.0
+ING023,Sunflower Oil,oil,884,0.0,100.0,0.0,0.0
+ING024,Milk,dairy,67,3.2,4.1,4.4,0.0
+ING025,Curd,dairy,60,3.1,4.0,3.0,0.0
+ING026,Paneer,dairy,265,18.3,20.8,1.2,0.0
+ING027,Butter,dairy,717,0.9,81.1,0.1,0.0
+ING028,Coconut,nut,354,3.4,33.5,15.2,9.0
+ING029,Coconut Milk,nut,230,2.3,24.0,5.5,2.2
+ING030,Cashew,nut,553,18.2,43.9,30.2,1.0
+ING031,Peanut,legume,567,25.8,49.2,16.1,2.4
+ING032,Jaggery,sweetener,383,0.4,0.1,98.0,0.0
+ING033,Sugar,sweetener,398,0.0,0.0,99.5,0.0
+ING034,Tamarind,fruit,239,2.8,0.6,62.5,5.1
+ING035,Lemon Juice,fruit,25,0.4,0.2,8.6,0.0
+ING036,Green Peas,vegetable,93,7.2,0.4,15.9,4.0
+ING037,Carrot,vegetable,48,0.9,0.2,10.6,1.2
+ING038,Capsicum,vegetable,24,0.9,0.2,4.6,1.7
+ING039,Brinjal,vegetable,24,1.4,0.3,4.0,1.3
+ING040,Okra,vegetable,35,1.9,0.2,6.4,1.2
+ING041,Drumstick,vegetable,26,2.5,0.1,3.7,2.0
+ING042,Spinach,leafy_green,23,2.0,0.7,2.9,0.6
+ING043,Methi Leaves,leafy_green,49,4.4,0.9,6.0,1.1
+ING044,Cabbage,vegetable,27,1.8,0.1,4.6,0.8
+ING045,Cauliflower,vegetable,30,2.6,0.4,4.0,1.2
+ING046,Bottle Gourd,vegetable,12,0.2,0.1,2.5,0.6
+ING047,Bitter Gourd,vegetable,17,1.6,0.2,3.7,2.8
+ING048,Ridge Gourd,vegetable,18,0.5,0.1,3.4,0.5
+ING049,Ash Gourd,vegetable,10,0.4,0.1,1.9,0.8
+ING050,Raw Banana,vegetable,116,1.3,0.3,31.0,0.4
+ING051,Chickpea,legume,364,19.3,6.0,61.0,17.4
+ING052,Rajma,legume,337,22.9,1.3,60.0,4.0
+ING053,Black Eyed Peas,legume,336,23.5,1.3,60.0,3.6
+ING054,Soybean,legume,432,43.2,19.5,20.9,3.7
+ING055,Semolina,cereal,348,10.4,0.8,74.8,0.5
+ING056,Poha,cereal,346,6.0,1.2,77.3,0.5
+ING057,Ragi,cereal,328,7.3,1.3,72.0,3.6
+ING058,Bajra,cereal,361,11.6,5.0,67.5,1.2
+ING059,Jowar,cereal,349,10.4,1.9,72.6,1.6
+ING060,Maida,cereal,348,11.0,0.9,73.9,0.3
+ING061,Besan,legume,356,20.8,5.2,57.4,3.4
+ING062,Cinnamon,spice,247,3.9,1.2,80.6,53.1
+ING063,Cardamom,spice,311,10.8,6.7,68.5,28.0
+ING064,Clove,spice,274,6.0,13.0,65.5,33.9
+ING065,Black Pepper,spice,255,10.4,3.3,38.7,25.3
+ING066,Red Chilli Powder,spice,246,15.0,6.2,31.6,14.1
+ING067,Asafoetida,spice,297,4.0,1.1,67.8,4.1
+ING068,Fenugreek Seeds,spice,333,23.0,6.4,58.4,24.6
+ING069,Fennel Seeds,spice,345,15.8,14.9,52.3,39.8
+ING070,Bay Leaf,herb,313,7.6,8.4,75.0,26.3
+ING071,Mint Leaves,herb,48,3.7,0.9,5.3,2.0
+ING072,Sesame Seeds,seed,573,17.7,49.7,23.5,11.8
+ING073,Poppy Seeds,seed,525,17.9,41.6,28.1,19.5
+ING074,Flax Seeds,seed,534,18.3,42.2,28.9,27.3
+ING075,Amchur,spice,308,1.2,0.5,76.0,0.5
+ING076,Garam Masala,spice,379,12.3,15.0,45.5,0.0
+ING077,Sambhar Powder,spice,300,14.0,7.0,50.0,10.0
+ING078,Idli Rava,cereal,345,7.0,0.5,77.0,0.3
+ING079,Chana,legume,369,17.1,5.3,61.0,3.9
+ING080,Vermicelli,cereal,348,11.0,0.9,73.9,0.3
+ING081,Bread,cereal,265,7.8,3.5,49.7,2.7
+ING082,Egg,protein,155,12.6,10.6,1.1,0.0
+ING083,Chicken,protein,239,27.3,14.0,0.0,0.0
+ING084,Fish,protein,206,22.0,12.0,0.0,0.0
+ING085,Mutton,protein,294,25.0,21.0,0.0,0.0
+ING086,Prawn,protein,99,24.0,0.3,0.2,0.0
+ING087,Mango,fruit,60,0.8,0.4,15.0,1.6
+ING088,Banana,fruit,89,1.1,0.3,23.0,2.6
+ING089,Apple,fruit,52,0.3,0.2,14.0,2.4
+ING090,Papaya,fruit,43,0.5,0.3,11.0,1.7
+ING091,Dry Coconut,nut,662,6.8,62.3,24.0,15.0
+ING092,Raisins,dry_fruit,299,3.1,0.5,79.2,3.7
+ING093,Dates,dry_fruit,282,2.5,0.4,75.0,8.0
+ING094,Almond,nut,576,21.2,49.4,21.7,12.5
+ING095,Tea Leaves,beverage,0,0.0,0.0,0.0,0.0
+ING096,Coffee Powder,beverage,0,0.0,0.0,0.0,0.0
+ING097,Tapioca,root,160,0.7,0.3,38.1,0.4
+ING098,Yam,root,118,1.5,0.2,27.9,4.1
+ING099,Sweet Potato,root,86,1.6,0.1,20.1,3.0
+ING100,Corn,cereal,86,3.3,1.4,19.0,2.7
+ING101,Mushroom,vegetable,22,3.1,0.3,3.3,1.0
+ING102,Paneer Tikka Masala Paste,spice,200,5.0,10.0,20.0,2.0
+ING103,Pickle,condiment,150,2.0,10.0,12.0,1.0
+ING104,Papad,legume,371,25.0,6.5,60.0,3.0
+ING105,Coconut Chutney Base,condiment,200,3.0,15.0,12.0,4.0
+ING106,Atta,cereal,341,12.1,1.7,71.2,1.2
+ING107,Baking Soda,leavening,0,0.0,0.0,0.0,0.0
+ING108,Kashmiri Red Chilli,spice,246,15.0,6.2,31.6,14.1
+ING109,Saffron,spice,310,11.4,5.9,65.4,3.9
+ING110,Rose Water,flavoring,0,0.0,0.0,0.0,0.0
+ING111,Cream,dairy,340,2.1,37.0,2.7,0.0
+ING112,Mozzarella Cheese,dairy,280,28.0,17.1,3.1,0.0
+ING113,Condensed Milk,dairy,321,7.9,8.7,54.4,0.0
+ING114,Khoya,dairy,421,14.6,31.0,20.5,0.0
+ING115,Corn Flour,cereal,355,8.3,0.6,79.0,0.9
+ING116,Vinegar,condiment,21,0.0,0.0,0.9,0.0
+ING117,Soy Sauce,condiment,53,8.1,0.6,4.1,0.8
+ING118,Goda Masala,spice,350,10.0,12.0,50.0,8.0
+ING119,Pav Bhaji Masala,spice,340,11.0,10.0,52.0,7.0
+ING120,Biryani Masala,spice,320,10.0,9.0,55.0,6.0
+ING121,Refined Flour,General,0,0,0,0,0
+ING122,Chicken Minced,General,0,0,0,0,0
+ING123,Noodles,General,0,0,0,0,0
+ING124,Oil,General,0,0,0,0,0
+ING125,Gram Flour,General,0,0,0,0,0
+ING126,Tamarind Chutney,General,0,0,0,0,0
+ING127,Sprouts,General,0,0,0,0,0
+ING128,Water,General,0,0,0,0,0
+ING129,Radish,General,0,0,0,0,0
+ING130,Green Chutney,General,0,0,0,0,0
+ING131,Soya Chaap,General,0,0,0,0,0
+ING132,Spices,General,0,0,0,0,0
+ING133,Fenugreek Leaves,General,0,0,0,0,0
+ING134,Eggplant,General,0,0,0,0,0
+ING135,Mustard Oil,General,0,0,0,0,0
+ING136,Green Gram,General,0,0,0,0,0
+ING137,Ragi Flour,General,0,0,0,0,0
+ING138,Rice Flour,General,0,0,0,0,0
+ING139,Flattened Rice,General,0,0,0,0,0
+ING140,Peanuts,General,0,0,0,0,0
+ING141,Tapioca Pearls,General,0,0,0,0,0
+ING142,Sorghum Flour,General,0,0,0,0,0
+ING143,Mixed Vegetables,General,0,0,0,0,0
+ING144,Muthiya,General,0,0,0,0,0
+ING145,Colocasia Leaves,General,0,0,0,0,0
+ING146,Puffed Rice,General,0,0,0,0,0
+ING147,Moong Sprouts,General,0,0,0,0,0
+ING148,Cucumber,General,0,0,0,0,0
+ING149,Sweet Corn,General,0,0,0,0,0
+ING150,Oats,General,0,0,0,0,0
+ING151,Broken Wheat,General,0,0,0,0,0
+ING152,Quinoa,General,0,0,0,0,0
+ING153,Yogurt,General,0,0,0,0,0
+ING154,Prawns,General,0,0,0,0,0
+ING155,Minced Meat,General,0,0,0,0,0
+ING156,Mutton Minced,General,0,0,0,0,0
+ING157,Mint,General,0,0,0,0,0
+ING158,Raw Mango,General,0,0,0,0,0
+ING159,Coffee Decoction,General,0,0,0,0,0
+ING160,Coconut Water,General,0,0,0,0,0
+ING161,Sugarcane,General,0,0,0,0,0
+ING162,Lemon,General,0,0,0,0,0
+ING163,Rooh Afza,General,0,0,0,0,0

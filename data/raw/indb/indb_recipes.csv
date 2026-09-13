@@ -1,0 +1,847 @@
+food_name,ingredient_name,quantity,unit
+FOOD201,Veg Momos,ING121,Refined Flour,30,g,Raw
+FOOD201,Veg Momos,ING044,Cabbage,20,g,Raw
+FOOD201,Veg Momos,ING037,Carrot,10,g,Raw
+FOOD202,Chicken Momos,ING121,Refined Flour,30,g,Raw
+FOOD202,Chicken Momos,ING122,Chicken Minced,30,g,Raw
+FOOD202,Chicken Momos,ING009,Onion,10,g,Raw
+FOOD203,Veg Hakka Noodles,ING123,Noodles,100,g,Raw
+FOOD203,Veg Hakka Noodles,ING044,Cabbage,20,g,Raw
+FOOD203,Veg Hakka Noodles,ING038,Capsicum,10,g,Raw
+FOOD203,Veg Hakka Noodles,ING117,Soy Sauce,5,ml,Raw
+FOOD204,Chilli Chicken,ING083,Chicken,100,g,Raw
+FOOD204,Chilli Chicken,ING038,Capsicum,20,g,Raw
+FOOD204,Chilli Chicken,ING009,Onion,20,g,Raw
+FOOD204,Chilli Chicken,ING117,Soy Sauce,5,ml,Raw
+FOOD205,Gobi Manchurian,ING045,Cauliflower,100,g,Raw
+FOOD205,Gobi Manchurian,ING121,Refined Flour,20,g,Raw
+FOOD205,Gobi Manchurian,ING117,Soy Sauce,5,ml,Raw
+FOOD206,Paneer Manchurian,ING026,Paneer,100,g,Raw
+FOOD206,Paneer Manchurian,ING121,Refined Flour,20,g,Raw
+FOOD206,Paneer Manchurian,ING117,Soy Sauce,5,ml,Raw
+FOOD207,Egg Roll,ING002,Wheat Flour,50,g,Raw
+FOOD207,Egg Roll,ING082,Egg,50,g,Raw
+FOOD207,Egg Roll,ING009,Onion,10,g,Raw
+FOOD208,Chicken Roll,ING002,Wheat Flour,50,g,Raw
+FOOD208,Chicken Roll,ING083,Chicken,50,g,Raw
+FOOD208,Chicken Roll,ING009,Onion,10,g,Raw
+FOOD209,Veg Spring Roll,ING121,Refined Flour,30,g,Raw
+FOOD209,Veg Spring Roll,ING044,Cabbage,20,g,Raw
+FOOD209,Veg Spring Roll,ING037,Carrot,10,g,Raw
+FOOD209,Veg Spring Roll,ING124,Oil,10,ml,Raw
+FOOD210,Bread Pakora,ING081,Bread,50,g,Raw
+FOOD210,Bread Pakora,ING125,Gram Flour,30,g,Raw
+FOOD210,Bread Pakora,ING008,Potato,20,g,Raw
+FOOD210,Bread Pakora,ING124,Oil,15,ml,Raw
+FOOD211,Aloo Tikki Chaat,ING008,Potato,50,g,Raw
+FOOD211,Aloo Tikki Chaat,ING025,Curd,30,g,Raw
+FOOD211,Aloo Tikki Chaat,ING126,Tamarind Chutney,10,g,Raw
+FOOD212,Raj Kachori,ING121,Refined Flour,30,g,Raw
+FOOD212,Raj Kachori,ING025,Curd,50,g,Raw
+FOOD212,Raj Kachori,ING127,Sprouts,20,g,Raw
+FOOD212,Raj Kachori,ING126,Tamarind Chutney,10,g,Raw
+FOOD213,Dahi Bhalla,ING003,Urad Dal,30,g,Raw
+FOOD213,Dahi Bhalla,ING025,Curd,50,g,Raw
+FOOD213,Dahi Bhalla,ING126,Tamarind Chutney,10,g,Raw
+FOOD214,Kanji Vada,ING006,Moong Dal,30,g,Raw
+FOOD214,Kanji Vada,ING016,Mustard Seeds,5,g,Raw
+FOOD214,Kanji Vada,ING128,Water,100,ml,Raw
+FOOD215,Ram Ladoo,ING006,Moong Dal,40,g,Raw
+FOOD215,Ram Ladoo,ING129,Radish,20,g,Raw
+FOOD215,Ram Ladoo,ING130,Green Chutney,10,g,Raw
+FOOD216,Mirchi Bada,ING011,Green Chilli,20,g,Raw
+FOOD216,Mirchi Bada,ING125,Gram Flour,30,g,Raw
+FOOD216,Mirchi Bada,ING008,Potato,20,g,Raw
+FOOD216,Mirchi Bada,ING124,Oil,15,ml,Raw
+FOOD217,Soya Chaap Tikka,ING131,Soya Chaap,100,g,Raw
+FOOD217,Soya Chaap Tikka,ING025,Curd,20,g,Raw
+FOOD217,Soya Chaap Tikka,ING132,Spices,5,g,Raw
+FOOD218,Malai Soya Chaap,ING131,Soya Chaap,100,g,Raw
+FOOD218,Malai Soya Chaap,ING111,Cream,20,g,Raw
+FOOD218,Malai Soya Chaap,ING030,Cashew,10,g,Raw
+FOOD219,Dal Kachori,ING121,Refined Flour,30,g,Raw
+FOOD219,Dal Kachori,ING006,Moong Dal,20,g,Raw
+FOOD219,Dal Kachori,ING124,Oil,12,ml,Raw
+FOOD220,Khasta Kachori,ING121,Refined Flour,40,g,Raw
+FOOD220,Khasta Kachori,ING003,Urad Dal,10,g,Raw
+FOOD220,Khasta Kachori,ING124,Oil,12,ml,Raw
+FOOD221,Rasmalai,ING024,Milk,100,ml,Raw
+FOOD221,Rasmalai,ING033,Sugar,20,g,Raw
+FOOD221,Rasmalai,ING063,Cardamom,1,g,Raw
+FOOD222,Kaju Katli,ING030,Cashew,25,g,Raw
+FOOD222,Kaju Katli,ING033,Sugar,15,g,Raw
+FOOD223,Jalebi with Rabri,ING121,Refined Flour,30,g,Raw
+FOOD223,Jalebi with Rabri,ING033,Sugar,30,g,Raw
+FOOD223,Jalebi with Rabri,ING024,Milk,50,ml,Raw
+FOOD224,Soan Papdi,ING125,Gram Flour,20,g,Raw
+FOOD224,Soan Papdi,ING033,Sugar,20,g,Raw
+FOOD224,Soan Papdi,ING022,Ghee,10,g,Raw
+FOOD225,Motichoor Ladoo,ING125,Gram Flour,20,g,Raw
+FOOD225,Motichoor Ladoo,ING033,Sugar,20,g,Raw
+FOOD225,Motichoor Ladoo,ING022,Ghee,8,g,Raw
+FOOD226,Besan Ladoo,ING125,Gram Flour,25,g,Raw
+FOOD226,Besan Ladoo,ING033,Sugar,15,g,Raw
+FOOD226,Besan Ladoo,ING022,Ghee,10,g,Raw
+FOOD227,Kheer Kadam,ING026,Paneer,15,g,Raw
+FOOD227,Kheer Kadam,ING114,Khoya,15,g,Raw
+FOOD227,Kheer Kadam,ING033,Sugar,15,g,Raw
+FOOD228,Cham Cham,ING026,Paneer,20,g,Raw
+FOOD228,Cham Cham,ING033,Sugar,20,g,Raw
+FOOD229,Sandesh,ING026,Paneer,25,g,Raw
+FOOD229,Sandesh,ING033,Sugar,15,g,Raw
+FOOD230,Ghevar,ING121,Refined Flour,30,g,Raw
+FOOD230,Ghevar,ING022,Ghee,15,g,Raw
+FOOD230,Ghevar,ING033,Sugar,25,g,Raw
+FOOD231,Paneer Bhurji,ING026,Paneer,80,g,Raw
+FOOD231,Paneer Bhurji,ING009,Onion,20,g,Raw
+FOOD231,Paneer Bhurji,ING010,Tomato,20,g,Raw
+FOOD232,Kadhai Mushroom,ING101,Mushroom,100,g,Raw
+FOOD232,Kadhai Mushroom,ING038,Capsicum,30,g,Raw
+FOOD232,Kadhai Mushroom,ING009,Onion,20,g,Raw
+FOOD233,Mushroom Matar,ING101,Mushroom,80,g,Raw
+FOOD233,Mushroom Matar,ING036,Green Peas,40,g,Raw
+FOOD233,Mushroom Matar,ING010,Tomato,30,g,Raw
+FOOD234,Aloo Methi,ING008,Potato,80,g,Raw
+FOOD234,Aloo Methi,ING133,Fenugreek Leaves,40,g,Raw
+FOOD234,Aloo Methi,ING124,Oil,5,ml,Raw
+FOOD235,Aloo Gajar Matar,ING008,Potato,50,g,Raw
+FOOD235,Aloo Gajar Matar,ING037,Carrot,40,g,Raw
+FOOD235,Aloo Gajar Matar,ING036,Green Peas,30,g,Raw
+FOOD236,Baingan Bhaja,ING134,Eggplant,100,g,Raw
+FOOD236,Baingan Bhaja,ING135,Mustard Oil,10,ml,Raw
+FOOD236,Baingan Bhaja,ING132,Spices,5,g,Raw
+FOOD237,Stuffed Bhindi,ING040,Okra,100,g,Raw
+FOOD237,Stuffed Bhindi,ING125,Gram Flour,10,g,Raw
+FOOD237,Stuffed Bhindi,ING124,Oil,8,ml,Raw
+FOOD238,Missi Roti,ING002,Wheat Flour,20,g,Raw
+FOOD238,Missi Roti,ING125,Gram Flour,20,g,Raw
+FOOD238,Missi Roti,ING009,Onion,10,g,Raw
+FOOD239,Tandoori Roti,ING002,Wheat Flour,40,g,Raw
+FOOD240,Garlic Naan,ING121,Refined Flour,40,g,Raw
+FOOD240,Garlic Naan,ING013,Garlic,5,g,Raw
+FOOD240,Garlic Naan,ING027,Butter,5,g,Raw
+FOOD241,Pesarattu Dosa,ING136,Green Gram,40,g,Raw
+FOOD241,Pesarattu Dosa,ING001,Rice,10,g,Raw
+FOOD241,Pesarattu Dosa,ING011,Green Chilli,5,g,Raw
+FOOD242,Adai Dosa,ING001,Rice,20,g,Raw
+FOOD242,Adai Dosa,ING005,Chana Dal,10,g,Raw
+FOOD242,Adai Dosa,ING004,Toor Dal,10,g,Raw
+FOOD243,Ragi Roti,ING137,Ragi Flour,40,g,Raw
+FOOD243,Ragi Roti,ING009,Onion,15,g,Raw
+FOOD244,Neer Dose,ING001,Rice,30,g,Raw
+FOOD244,Neer Dose,ING028,Coconut,10,g,Raw
+FOOD245,Appam with Stew,ING001,Rice,40,g,Raw
+FOOD245,Appam with Stew,ING029,Coconut Milk,50,ml,Raw
+FOOD245,Appam with Stew,ING008,Potato,20,g,Raw
+FOOD246,Idiyappam,ING138,Rice Flour,40,g,Raw
+FOOD247,Kuzhi Paniyaram,ING001,Rice,20,g,Raw
+FOOD247,Kuzhi Paniyaram,ING003,Urad Dal,10,g,Raw
+FOOD247,Kuzhi Paniyaram,ING124,Oil,5,ml,Raw
+FOOD248,Ven Pongal,ING001,Rice,30,g,Raw
+FOOD248,Ven Pongal,ING006,Moong Dal,20,g,Raw
+FOOD248,Ven Pongal,ING022,Ghee,5,g,Raw
+FOOD249,Sweet Pongal,ING001,Rice,30,g,Raw
+FOOD249,Sweet Pongal,ING006,Moong Dal,10,g,Raw
+FOOD249,Sweet Pongal,ING032,Jaggery,25,g,Raw
+FOOD249,Sweet Pongal,ING022,Ghee,5,g,Raw
+FOOD250,Curd Semiya,ING080,Vermicelli,30,g,Raw
+FOOD250,Curd Semiya,ING025,Curd,50,g,Raw
+FOOD251,Kanda Poha,ING139,Flattened Rice,50,g,Raw
+FOOD251,Kanda Poha,ING009,Onion,20,g,Raw
+FOOD251,Kanda Poha,ING140,Peanuts,10,g,Raw
+FOOD252,Sabudana Vada,ING141,Tapioca Pearls,40,g,Raw
+FOOD252,Sabudana Vada,ING008,Potato,30,g,Raw
+FOOD252,Sabudana Vada,ING140,Peanuts,10,g,Raw
+FOOD253,Puran Poli,ING002,Wheat Flour,30,g,Raw
+FOOD253,Puran Poli,ING005,Chana Dal,20,g,Raw
+FOOD253,Puran Poli,ING032,Jaggery,20,g,Raw
+FOOD254,Bharli Vangi,ING134,Eggplant,80,g,Raw
+FOOD254,Bharli Vangi,ING140,Peanuts,20,g,Raw
+FOOD254,Bharli Vangi,ING028,Coconut,10,g,Raw
+FOOD255,Zunka Bhakar,ING125,Gram Flour,40,g,Raw
+FOOD255,Zunka Bhakar,ING142,Sorghum Flour,40,g,Raw
+FOOD255,Zunka Bhakar,ING009,Onion,20,g,Raw
+FOOD256,Dhokla Khaman,ING125,Gram Flour,40,g,Raw
+FOOD256,Dhokla Khaman,ING025,Curd,10,g,Raw
+FOOD256,Dhokla Khaman,ING124,Oil,3,ml,Raw
+FOOD257,Methi Thepla,ING002,Wheat Flour,30,g,Raw
+FOOD257,Methi Thepla,ING133,Fenugreek Leaves,20,g,Raw
+FOOD257,Methi Thepla,ING025,Curd,10,g,Raw
+FOOD258,Khandvi,ING125,Gram Flour,30,g,Raw
+FOOD258,Khandvi,ING025,Curd,30,g,Raw
+FOOD259,Undhiyu,ING143,Mixed Vegetables,100,g,Raw
+FOOD259,Undhiyu,ING144,Muthiya,20,g,Raw
+FOOD259,Undhiyu,ING124,Oil,8,ml,Raw
+FOOD260,Patra,ING145,Colocasia Leaves,50,g,Raw
+FOOD260,Patra,ING125,Gram Flour,20,g,Raw
+FOOD260,Patra,ING034,Tamarind,5,g,Raw
+FOOD261,Luchi,ING121,Refined Flour,40,g,Raw
+FOOD261,Luchi,ING124,Oil,8,ml,Raw
+FOOD262,Cholar Dal,ING005,Chana Dal,40,g,Raw
+FOOD262,Cholar Dal,ING028,Coconut,10,g,Raw
+FOOD262,Cholar Dal,ING022,Ghee,5,g,Raw
+FOOD263,Aloo Posto,ING008,Potato,80,g,Raw
+FOOD263,Aloo Posto,ING073,Poppy Seeds,15,g,Raw
+FOOD263,Aloo Posto,ING135,Mustard Oil,8,ml,Raw
+FOOD264,Fish Curry Bengali,ING084,Fish,100,g,Raw
+FOOD264,Fish Curry Bengali,ING135,Mustard Oil,10,ml,Raw
+FOOD264,Fish Curry Bengali,ING010,Tomato,20,g,Raw
+FOOD265,Kosha Mangsho,ING085,Mutton,100,g,Raw
+FOOD265,Kosha Mangsho,ING135,Mustard Oil,15,ml,Raw
+FOOD265,Kosha Mangsho,ING009,Onion,30,g,Raw
+FOOD266,Macher Jhol,ING084,Fish,80,g,Raw
+FOOD266,Macher Jhol,ING008,Potato,30,g,Raw
+FOOD266,Macher Jhol,ING135,Mustard Oil,8,ml,Raw
+FOOD267,Shukto,ING143,Mixed Vegetables,100,g,Raw
+FOOD267,Shukto,ING047,Bitter Gourd,20,g,Raw
+FOOD267,Shukto,ING024,Milk,20,ml,Raw
+FOOD268,Mishti Doi,ING024,Milk,100,ml,Raw
+FOOD268,Mishti Doi,ING032,Jaggery,20,g,Raw
+FOOD269,Roshogolla,ING026,Paneer,25,g,Raw
+FOOD269,Roshogolla,ING033,Sugar,25,g,Raw
+FOOD270,Jhal Muri,ING146,Puffed Rice,20,g,Raw
+FOOD270,Jhal Muri,ING140,Peanuts,10,g,Raw
+FOOD270,Jhal Muri,ING135,Mustard Oil,2,ml,Raw
+FOOD271,Sprouts Salad,ING147,Moong Sprouts,50,g,Raw
+FOOD271,Sprouts Salad,ING148,Cucumber,30,g,Raw
+FOOD271,Sprouts Salad,ING010,Tomato,20,g,Raw
+FOOD272,Kachumber Salad,ING148,Cucumber,50,g,Raw
+FOOD272,Kachumber Salad,ING010,Tomato,30,g,Raw
+FOOD272,Kachumber Salad,ING009,Onion,20,g,Raw
+FOOD273,Tomato Soup,ING010,Tomato,100,g,Raw
+FOOD273,Tomato Soup,ING013,Garlic,5,g,Raw
+FOOD273,Tomato Soup,ING027,Butter,2,g,Raw
+FOOD274,Sweet Corn Soup,ING149,Sweet Corn,50,g,Raw
+FOOD274,Sweet Corn Soup,ING115,Corn Flour,5,g,Raw
+FOOD275,Dal Soup,ING006,Moong Dal,30,g,Raw
+FOOD275,Dal Soup,ING010,Tomato,20,g,Raw
+FOOD275,Dal Soup,ING013,Garlic,5,g,Raw
+FOOD276,Oats Porridge,ING150,Oats,30,g,Raw
+FOOD276,Oats Porridge,ING024,Milk,100,ml,Raw
+FOOD277,Masala Oats,ING150,Oats,30,g,Raw
+FOOD277,Masala Oats,ING143,Mixed Vegetables,30,g,Raw
+FOOD278,Fruit Salad,ING089,Apple,30,g,Raw
+FOOD278,Fruit Salad,ING088,Banana,30,g,Raw
+FOOD278,Fruit Salad,ING090,Papaya,40,g,Raw
+FOOD279,Vegetable Dalia,ING151,Broken Wheat,40,g,Raw
+FOOD279,Vegetable Dalia,ING143,Mixed Vegetables,40,g,Raw
+FOOD280,Quinoa Pulao,ING152,Quinoa,40,g,Raw
+FOOD280,Quinoa Pulao,ING143,Mixed Vegetables,40,g,Raw
+FOOD281,Mutton Rogan Josh,ING085,Mutton,100,g,Raw
+FOOD281,Mutton Rogan Josh,ING022,Ghee,15,g,Raw
+FOOD281,Mutton Rogan Josh,ING153,Yogurt,20,g,Raw
+FOOD282,Chicken Chettinad,ING083,Chicken,100,g,Raw
+FOOD282,Chicken Chettinad,ING028,Coconut,20,g,Raw
+FOOD282,Chicken Chettinad,ING124,Oil,10,ml,Raw
+FOOD283,Fish Fry,ING084,Fish,100,g,Raw
+FOOD283,Fish Fry,ING055,Semolina,10,g,Raw
+FOOD283,Fish Fry,ING124,Oil,10,ml,Raw
+FOOD284,Prawn Curry,ING154,Prawns,100,g,Raw
+FOOD284,Prawn Curry,ING029,Coconut Milk,30,ml,Raw
+FOOD284,Prawn Curry,ING010,Tomato,20,g,Raw
+FOOD285,Egg Roast Kerala Style,ING082,Egg,100,g,Raw
+FOOD285,Egg Roast Kerala Style,ING009,Onion,40,g,Raw
+FOOD285,Egg Roast Kerala Style,ING021,Coconut Oil,8,ml,Raw
+FOOD286,Chicken Korma,ING083,Chicken,100,g,Raw
+FOOD286,Chicken Korma,ING153,Yogurt,30,g,Raw
+FOOD286,Chicken Korma,ING030,Cashew,15,g,Raw
+FOOD287,Keema Matar,ING155,Minced Meat,100,g,Raw
+FOOD287,Keema Matar,ING036,Green Peas,40,g,Raw
+FOOD287,Keema Matar,ING009,Onion,20,g,Raw
+FOOD288,Tandoori Fish,ING084,Fish,100,g,Raw
+FOOD288,Tandoori Fish,ING153,Yogurt,20,g,Raw
+FOOD288,Tandoori Fish,ING135,Mustard Oil,5,ml,Raw
+FOOD289,Chicken Seekh Kebab,ING122,Chicken Minced,100,g,Raw
+FOOD289,Chicken Seekh Kebab,ING009,Onion,15,g,Raw
+FOOD289,Chicken Seekh Kebab,ING125,Gram Flour,5,g,Raw
+FOOD290,Mutton Seekh Kebab,ING156,Mutton Minced,100,g,Raw
+FOOD290,Mutton Seekh Kebab,ING009,Onion,15,g,Raw
+FOOD291,Cold Coffee,ING024,Milk,150,ml,Raw
+FOOD291,Cold Coffee,ING033,Sugar,15,g,Raw
+FOOD291,Cold Coffee,ING096,Coffee Powder,5,g,Raw
+FOOD292,Sweet Lassi,ING025,Curd,150,g,Raw
+FOOD292,Sweet Lassi,ING033,Sugar,20,g,Raw
+FOOD293,Salted Lassi,ING025,Curd,150,g,Raw
+FOOD293,Salted Lassi,ING019,Salt,2,g,Raw
+FOOD294,Jaljeera,ING157,Mint,10,g,Raw
+FOOD294,Jaljeera,ING034,Tamarind,5,g,Raw
+FOOD294,Jaljeera,ING128,Water,150,ml,Raw
+FOOD295,Aam Panna,ING158,Raw Mango,50,g,Raw
+FOOD295,Aam Panna,ING032,Jaggery,20,g,Raw
+FOOD295,Aam Panna,ING157,Mint,5,g,Raw
+FOOD296,Badam Milk,ING024,Milk,150,ml,Raw
+FOOD296,Badam Milk,ING094,Almond,15,g,Raw
+FOOD296,Badam Milk,ING033,Sugar,15,g,Raw
+FOOD297,Filter Kaapi,ING024,Milk,80,ml,Raw
+FOOD297,Filter Kaapi,ING159,Coffee Decoction,20,ml,Raw
+FOOD297,Filter Kaapi,ING033,Sugar,8,g,Raw
+FOOD298,Tender Coconut Water,ING160,Coconut Water,200,ml,Raw
+FOOD299,Sugarcane Juice,ING161,Sugarcane,200,ml,Raw
+FOOD299,Sugarcane Juice,ING012,Ginger,2,g,Raw
+FOOD299,Sugarcane Juice,ING162,Lemon,5,ml,Raw
+FOOD300,Rooh Afza Milk,ING024,Milk,150,ml,Raw
+FOOD300,Rooh Afza Milk,ING163,Rooh Afza,20,ml,Raw
+FOOD201,Veg Momos,ING121,Refined Flour,30,g,Raw
+FOOD201,Veg Momos,ING044,Cabbage,20,g,Raw
+FOOD201,Veg Momos,ING037,Carrot,10,g,Raw
+FOOD202,Chicken Momos,ING121,Refined Flour,30,g,Raw
+FOOD202,Chicken Momos,ING122,Chicken Minced,30,g,Raw
+FOOD202,Chicken Momos,ING009,Onion,10,g,Raw
+FOOD203,Veg Hakka Noodles,ING123,Noodles,100,g,Raw
+FOOD203,Veg Hakka Noodles,ING044,Cabbage,20,g,Raw
+FOOD203,Veg Hakka Noodles,ING038,Capsicum,10,g,Raw
+FOOD203,Veg Hakka Noodles,ING117,Soy Sauce,5,ml,Raw
+FOOD204,Chilli Chicken,ING083,Chicken,100,g,Raw
+FOOD204,Chilli Chicken,ING038,Capsicum,20,g,Raw
+FOOD204,Chilli Chicken,ING009,Onion,20,g,Raw
+FOOD204,Chilli Chicken,ING117,Soy Sauce,5,ml,Raw
+FOOD205,Gobi Manchurian,ING045,Cauliflower,100,g,Raw
+FOOD205,Gobi Manchurian,ING121,Refined Flour,20,g,Raw
+FOOD205,Gobi Manchurian,ING117,Soy Sauce,5,ml,Raw
+FOOD206,Paneer Manchurian,ING026,Paneer,100,g,Raw
+FOOD206,Paneer Manchurian,ING121,Refined Flour,20,g,Raw
+FOOD206,Paneer Manchurian,ING117,Soy Sauce,5,ml,Raw
+FOOD207,Egg Roll,ING002,Wheat Flour,50,g,Raw
+FOOD207,Egg Roll,ING082,Egg,50,g,Raw
+FOOD207,Egg Roll,ING009,Onion,10,g,Raw
+FOOD208,Chicken Roll,ING002,Wheat Flour,50,g,Raw
+FOOD208,Chicken Roll,ING083,Chicken,50,g,Raw
+FOOD208,Chicken Roll,ING009,Onion,10,g,Raw
+FOOD209,Veg Spring Roll,ING121,Refined Flour,30,g,Raw
+FOOD209,Veg Spring Roll,ING044,Cabbage,20,g,Raw
+FOOD209,Veg Spring Roll,ING037,Carrot,10,g,Raw
+FOOD209,Veg Spring Roll,ING124,Oil,10,ml,Raw
+FOOD210,Bread Pakora,ING081,Bread,50,g,Raw
+FOOD210,Bread Pakora,ING125,Gram Flour,30,g,Raw
+FOOD210,Bread Pakora,ING008,Potato,20,g,Raw
+FOOD210,Bread Pakora,ING124,Oil,15,ml,Raw
+FOOD211,Aloo Tikki Chaat,ING008,Potato,50,g,Raw
+FOOD211,Aloo Tikki Chaat,ING025,Curd,30,g,Raw
+FOOD211,Aloo Tikki Chaat,ING126,Tamarind Chutney,10,g,Raw
+FOOD212,Raj Kachori,ING121,Refined Flour,30,g,Raw
+FOOD212,Raj Kachori,ING025,Curd,50,g,Raw
+FOOD212,Raj Kachori,ING127,Sprouts,20,g,Raw
+FOOD212,Raj Kachori,ING126,Tamarind Chutney,10,g,Raw
+FOOD213,Dahi Bhalla,ING003,Urad Dal,30,g,Raw
+FOOD213,Dahi Bhalla,ING025,Curd,50,g,Raw
+FOOD213,Dahi Bhalla,ING126,Tamarind Chutney,10,g,Raw
+FOOD214,Kanji Vada,ING006,Moong Dal,30,g,Raw
+FOOD214,Kanji Vada,ING016,Mustard Seeds,5,g,Raw
+FOOD214,Kanji Vada,ING128,Water,100,ml,Raw
+FOOD215,Ram Ladoo,ING006,Moong Dal,40,g,Raw
+FOOD215,Ram Ladoo,ING129,Radish,20,g,Raw
+FOOD215,Ram Ladoo,ING130,Green Chutney,10,g,Raw
+FOOD216,Mirchi Bada,ING011,Green Chilli,20,g,Raw
+FOOD216,Mirchi Bada,ING125,Gram Flour,30,g,Raw
+FOOD216,Mirchi Bada,ING008,Potato,20,g,Raw
+FOOD216,Mirchi Bada,ING124,Oil,15,ml,Raw
+FOOD217,Soya Chaap Tikka,ING131,Soya Chaap,100,g,Raw
+FOOD217,Soya Chaap Tikka,ING025,Curd,20,g,Raw
+FOOD217,Soya Chaap Tikka,ING132,Spices,5,g,Raw
+FOOD218,Malai Soya Chaap,ING131,Soya Chaap,100,g,Raw
+FOOD218,Malai Soya Chaap,ING111,Cream,20,g,Raw
+FOOD218,Malai Soya Chaap,ING030,Cashew,10,g,Raw
+FOOD219,Dal Kachori,ING121,Refined Flour,30,g,Raw
+FOOD219,Dal Kachori,ING006,Moong Dal,20,g,Raw
+FOOD219,Dal Kachori,ING124,Oil,12,ml,Raw
+FOOD220,Khasta Kachori,ING121,Refined Flour,40,g,Raw
+FOOD220,Khasta Kachori,ING003,Urad Dal,10,g,Raw
+FOOD220,Khasta Kachori,ING124,Oil,12,ml,Raw
+FOOD221,Rasmalai,ING024,Milk,100,ml,Raw
+FOOD221,Rasmalai,ING033,Sugar,20,g,Raw
+FOOD221,Rasmalai,ING063,Cardamom,1,g,Raw
+FOOD222,Kaju Katli,ING030,Cashew,25,g,Raw
+FOOD222,Kaju Katli,ING033,Sugar,15,g,Raw
+FOOD223,Jalebi with Rabri,ING121,Refined Flour,30,g,Raw
+FOOD223,Jalebi with Rabri,ING033,Sugar,30,g,Raw
+FOOD223,Jalebi with Rabri,ING024,Milk,50,ml,Raw
+FOOD224,Soan Papdi,ING125,Gram Flour,20,g,Raw
+FOOD224,Soan Papdi,ING033,Sugar,20,g,Raw
+FOOD224,Soan Papdi,ING022,Ghee,10,g,Raw
+FOOD225,Motichoor Ladoo,ING125,Gram Flour,20,g,Raw
+FOOD225,Motichoor Ladoo,ING033,Sugar,20,g,Raw
+FOOD225,Motichoor Ladoo,ING022,Ghee,8,g,Raw
+FOOD226,Besan Ladoo,ING125,Gram Flour,25,g,Raw
+FOOD226,Besan Ladoo,ING033,Sugar,15,g,Raw
+FOOD226,Besan Ladoo,ING022,Ghee,10,g,Raw
+FOOD227,Kheer Kadam,ING026,Paneer,15,g,Raw
+FOOD227,Kheer Kadam,ING114,Khoya,15,g,Raw
+FOOD227,Kheer Kadam,ING033,Sugar,15,g,Raw
+FOOD228,Cham Cham,ING026,Paneer,20,g,Raw
+FOOD228,Cham Cham,ING033,Sugar,20,g,Raw
+FOOD229,Sandesh,ING026,Paneer,25,g,Raw
+FOOD229,Sandesh,ING033,Sugar,15,g,Raw
+FOOD230,Ghevar,ING121,Refined Flour,30,g,Raw
+FOOD230,Ghevar,ING022,Ghee,15,g,Raw
+FOOD230,Ghevar,ING033,Sugar,25,g,Raw
+FOOD231,Paneer Bhurji,ING026,Paneer,80,g,Raw
+FOOD231,Paneer Bhurji,ING009,Onion,20,g,Raw
+FOOD231,Paneer Bhurji,ING010,Tomato,20,g,Raw
+FOOD232,Kadhai Mushroom,ING101,Mushroom,100,g,Raw
+FOOD232,Kadhai Mushroom,ING038,Capsicum,30,g,Raw
+FOOD232,Kadhai Mushroom,ING009,Onion,20,g,Raw
+FOOD233,Mushroom Matar,ING101,Mushroom,80,g,Raw
+FOOD233,Mushroom Matar,ING036,Green Peas,40,g,Raw
+FOOD233,Mushroom Matar,ING010,Tomato,30,g,Raw
+FOOD234,Aloo Methi,ING008,Potato,80,g,Raw
+FOOD234,Aloo Methi,ING133,Fenugreek Leaves,40,g,Raw
+FOOD234,Aloo Methi,ING124,Oil,5,ml,Raw
+FOOD235,Aloo Gajar Matar,ING008,Potato,50,g,Raw
+FOOD235,Aloo Gajar Matar,ING037,Carrot,40,g,Raw
+FOOD235,Aloo Gajar Matar,ING036,Green Peas,30,g,Raw
+FOOD236,Baingan Bhaja,ING134,Eggplant,100,g,Raw
+FOOD236,Baingan Bhaja,ING135,Mustard Oil,10,ml,Raw
+FOOD236,Baingan Bhaja,ING132,Spices,5,g,Raw
+FOOD237,Stuffed Bhindi,ING040,Okra,100,g,Raw
+FOOD237,Stuffed Bhindi,ING125,Gram Flour,10,g,Raw
+FOOD237,Stuffed Bhindi,ING124,Oil,8,ml,Raw
+FOOD238,Missi Roti,ING002,Wheat Flour,20,g,Raw
+FOOD238,Missi Roti,ING125,Gram Flour,20,g,Raw
+FOOD238,Missi Roti,ING009,Onion,10,g,Raw
+FOOD239,Tandoori Roti,ING002,Wheat Flour,40,g,Raw
+FOOD240,Garlic Naan,ING121,Refined Flour,40,g,Raw
+FOOD240,Garlic Naan,ING013,Garlic,5,g,Raw
+FOOD240,Garlic Naan,ING027,Butter,5,g,Raw
+FOOD241,Pesarattu Dosa,ING136,Green Gram,40,g,Raw
+FOOD241,Pesarattu Dosa,ING001,Rice,10,g,Raw
+FOOD241,Pesarattu Dosa,ING011,Green Chilli,5,g,Raw
+FOOD242,Adai Dosa,ING001,Rice,20,g,Raw
+FOOD242,Adai Dosa,ING005,Chana Dal,10,g,Raw
+FOOD242,Adai Dosa,ING004,Toor Dal,10,g,Raw
+FOOD243,Ragi Roti,ING137,Ragi Flour,40,g,Raw
+FOOD243,Ragi Roti,ING009,Onion,15,g,Raw
+FOOD244,Neer Dose,ING001,Rice,30,g,Raw
+FOOD244,Neer Dose,ING028,Coconut,10,g,Raw
+FOOD245,Appam with Stew,ING001,Rice,40,g,Raw
+FOOD245,Appam with Stew,ING029,Coconut Milk,50,ml,Raw
+FOOD245,Appam with Stew,ING008,Potato,20,g,Raw
+FOOD246,Idiyappam,ING138,Rice Flour,40,g,Raw
+FOOD247,Kuzhi Paniyaram,ING001,Rice,20,g,Raw
+FOOD247,Kuzhi Paniyaram,ING003,Urad Dal,10,g,Raw
+FOOD247,Kuzhi Paniyaram,ING124,Oil,5,ml,Raw
+FOOD248,Ven Pongal,ING001,Rice,30,g,Raw
+FOOD248,Ven Pongal,ING006,Moong Dal,20,g,Raw
+FOOD248,Ven Pongal,ING022,Ghee,5,g,Raw
+FOOD249,Sweet Pongal,ING001,Rice,30,g,Raw
+FOOD249,Sweet Pongal,ING006,Moong Dal,10,g,Raw
+FOOD249,Sweet Pongal,ING032,Jaggery,25,g,Raw
+FOOD249,Sweet Pongal,ING022,Ghee,5,g,Raw
+FOOD250,Curd Semiya,ING080,Vermicelli,30,g,Raw
+FOOD250,Curd Semiya,ING025,Curd,50,g,Raw
+FOOD251,Kanda Poha,ING139,Flattened Rice,50,g,Raw
+FOOD251,Kanda Poha,ING009,Onion,20,g,Raw
+FOOD251,Kanda Poha,ING140,Peanuts,10,g,Raw
+FOOD252,Sabudana Vada,ING141,Tapioca Pearls,40,g,Raw
+FOOD252,Sabudana Vada,ING008,Potato,30,g,Raw
+FOOD252,Sabudana Vada,ING140,Peanuts,10,g,Raw
+FOOD253,Puran Poli,ING002,Wheat Flour,30,g,Raw
+FOOD253,Puran Poli,ING005,Chana Dal,20,g,Raw
+FOOD253,Puran Poli,ING032,Jaggery,20,g,Raw
+FOOD254,Bharli Vangi,ING134,Eggplant,80,g,Raw
+FOOD254,Bharli Vangi,ING140,Peanuts,20,g,Raw
+FOOD254,Bharli Vangi,ING028,Coconut,10,g,Raw
+FOOD255,Zunka Bhakar,ING125,Gram Flour,40,g,Raw
+FOOD255,Zunka Bhakar,ING142,Sorghum Flour,40,g,Raw
+FOOD255,Zunka Bhakar,ING009,Onion,20,g,Raw
+FOOD256,Dhokla Khaman,ING125,Gram Flour,40,g,Raw
+FOOD256,Dhokla Khaman,ING025,Curd,10,g,Raw
+FOOD256,Dhokla Khaman,ING124,Oil,3,ml,Raw
+FOOD257,Methi Thepla,ING002,Wheat Flour,30,g,Raw
+FOOD257,Methi Thepla,ING133,Fenugreek Leaves,20,g,Raw
+FOOD257,Methi Thepla,ING025,Curd,10,g,Raw
+FOOD258,Khandvi,ING125,Gram Flour,30,g,Raw
+FOOD258,Khandvi,ING025,Curd,30,g,Raw
+FOOD259,Undhiyu,ING143,Mixed Vegetables,100,g,Raw
+FOOD259,Undhiyu,ING144,Muthiya,20,g,Raw
+FOOD259,Undhiyu,ING124,Oil,8,ml,Raw
+FOOD260,Patra,ING145,Colocasia Leaves,50,g,Raw
+FOOD260,Patra,ING125,Gram Flour,20,g,Raw
+FOOD260,Patra,ING034,Tamarind,5,g,Raw
+FOOD261,Luchi,ING121,Refined Flour,40,g,Raw
+FOOD261,Luchi,ING124,Oil,8,ml,Raw
+FOOD262,Cholar Dal,ING005,Chana Dal,40,g,Raw
+FOOD262,Cholar Dal,ING028,Coconut,10,g,Raw
+FOOD262,Cholar Dal,ING022,Ghee,5,g,Raw
+FOOD263,Aloo Posto,ING008,Potato,80,g,Raw
+FOOD263,Aloo Posto,ING073,Poppy Seeds,15,g,Raw
+FOOD263,Aloo Posto,ING135,Mustard Oil,8,ml,Raw
+FOOD264,Fish Curry Bengali,ING084,Fish,100,g,Raw
+FOOD264,Fish Curry Bengali,ING135,Mustard Oil,10,ml,Raw
+FOOD264,Fish Curry Bengali,ING010,Tomato,20,g,Raw
+FOOD265,Kosha Mangsho,ING085,Mutton,100,g,Raw
+FOOD265,Kosha Mangsho,ING135,Mustard Oil,15,ml,Raw
+FOOD265,Kosha Mangsho,ING009,Onion,30,g,Raw
+FOOD266,Macher Jhol,ING084,Fish,80,g,Raw
+FOOD266,Macher Jhol,ING008,Potato,30,g,Raw
+FOOD266,Macher Jhol,ING135,Mustard Oil,8,ml,Raw
+FOOD267,Shukto,ING143,Mixed Vegetables,100,g,Raw
+FOOD267,Shukto,ING047,Bitter Gourd,20,g,Raw
+FOOD267,Shukto,ING024,Milk,20,ml,Raw
+FOOD268,Mishti Doi,ING024,Milk,100,ml,Raw
+FOOD268,Mishti Doi,ING032,Jaggery,20,g,Raw
+FOOD269,Roshogolla,ING026,Paneer,25,g,Raw
+FOOD269,Roshogolla,ING033,Sugar,25,g,Raw
+FOOD270,Jhal Muri,ING146,Puffed Rice,20,g,Raw
+FOOD270,Jhal Muri,ING140,Peanuts,10,g,Raw
+FOOD270,Jhal Muri,ING135,Mustard Oil,2,ml,Raw
+FOOD271,Sprouts Salad,ING147,Moong Sprouts,50,g,Raw
+FOOD271,Sprouts Salad,ING148,Cucumber,30,g,Raw
+FOOD271,Sprouts Salad,ING010,Tomato,20,g,Raw
+FOOD272,Kachumber Salad,ING148,Cucumber,50,g,Raw
+FOOD272,Kachumber Salad,ING010,Tomato,30,g,Raw
+FOOD272,Kachumber Salad,ING009,Onion,20,g,Raw
+FOOD273,Tomato Soup,ING010,Tomato,100,g,Raw
+FOOD273,Tomato Soup,ING013,Garlic,5,g,Raw
+FOOD273,Tomato Soup,ING027,Butter,2,g,Raw
+FOOD274,Sweet Corn Soup,ING149,Sweet Corn,50,g,Raw
+FOOD274,Sweet Corn Soup,ING115,Corn Flour,5,g,Raw
+FOOD275,Dal Soup,ING006,Moong Dal,30,g,Raw
+FOOD275,Dal Soup,ING010,Tomato,20,g,Raw
+FOOD275,Dal Soup,ING013,Garlic,5,g,Raw
+FOOD276,Oats Porridge,ING150,Oats,30,g,Raw
+FOOD276,Oats Porridge,ING024,Milk,100,ml,Raw
+FOOD277,Masala Oats,ING150,Oats,30,g,Raw
+FOOD277,Masala Oats,ING143,Mixed Vegetables,30,g,Raw
+FOOD278,Fruit Salad,ING089,Apple,30,g,Raw
+FOOD278,Fruit Salad,ING088,Banana,30,g,Raw
+FOOD278,Fruit Salad,ING090,Papaya,40,g,Raw
+FOOD279,Vegetable Dalia,ING151,Broken Wheat,40,g,Raw
+FOOD279,Vegetable Dalia,ING143,Mixed Vegetables,40,g,Raw
+FOOD280,Quinoa Pulao,ING152,Quinoa,40,g,Raw
+FOOD280,Quinoa Pulao,ING143,Mixed Vegetables,40,g,Raw
+FOOD281,Mutton Rogan Josh,ING085,Mutton,100,g,Raw
+FOOD281,Mutton Rogan Josh,ING022,Ghee,15,g,Raw
+FOOD281,Mutton Rogan Josh,ING153,Yogurt,20,g,Raw
+FOOD282,Chicken Chettinad,ING083,Chicken,100,g,Raw
+FOOD282,Chicken Chettinad,ING028,Coconut,20,g,Raw
+FOOD282,Chicken Chettinad,ING124,Oil,10,ml,Raw
+FOOD283,Fish Fry,ING084,Fish,100,g,Raw
+FOOD283,Fish Fry,ING055,Semolina,10,g,Raw
+FOOD283,Fish Fry,ING124,Oil,10,ml,Raw
+FOOD284,Prawn Curry,ING154,Prawns,100,g,Raw
+FOOD284,Prawn Curry,ING029,Coconut Milk,30,ml,Raw
+FOOD284,Prawn Curry,ING010,Tomato,20,g,Raw
+FOOD285,Egg Roast Kerala Style,ING082,Egg,100,g,Raw
+FOOD285,Egg Roast Kerala Style,ING009,Onion,40,g,Raw
+FOOD285,Egg Roast Kerala Style,ING021,Coconut Oil,8,ml,Raw
+FOOD286,Chicken Korma,ING083,Chicken,100,g,Raw
+FOOD286,Chicken Korma,ING153,Yogurt,30,g,Raw
+FOOD286,Chicken Korma,ING030,Cashew,15,g,Raw
+FOOD287,Keema Matar,ING155,Minced Meat,100,g,Raw
+FOOD287,Keema Matar,ING036,Green Peas,40,g,Raw
+FOOD287,Keema Matar,ING009,Onion,20,g,Raw
+FOOD288,Tandoori Fish,ING084,Fish,100,g,Raw
+FOOD288,Tandoori Fish,ING153,Yogurt,20,g,Raw
+FOOD288,Tandoori Fish,ING135,Mustard Oil,5,ml,Raw
+FOOD289,Chicken Seekh Kebab,ING122,Chicken Minced,100,g,Raw
+FOOD289,Chicken Seekh Kebab,ING009,Onion,15,g,Raw
+FOOD289,Chicken Seekh Kebab,ING125,Gram Flour,5,g,Raw
+FOOD290,Mutton Seekh Kebab,ING156,Mutton Minced,100,g,Raw
+FOOD290,Mutton Seekh Kebab,ING009,Onion,15,g,Raw
+FOOD291,Cold Coffee,ING024,Milk,150,ml,Raw
+FOOD291,Cold Coffee,ING033,Sugar,15,g,Raw
+FOOD291,Cold Coffee,ING096,Coffee Powder,5,g,Raw
+FOOD292,Sweet Lassi,ING025,Curd,150,g,Raw
+FOOD292,Sweet Lassi,ING033,Sugar,20,g,Raw
+FOOD293,Salted Lassi,ING025,Curd,150,g,Raw
+FOOD293,Salted Lassi,ING019,Salt,2,g,Raw
+FOOD294,Jaljeera,ING157,Mint,10,g,Raw
+FOOD294,Jaljeera,ING034,Tamarind,5,g,Raw
+FOOD294,Jaljeera,ING128,Water,150,ml,Raw
+FOOD295,Aam Panna,ING158,Raw Mango,50,g,Raw
+FOOD295,Aam Panna,ING032,Jaggery,20,g,Raw
+FOOD295,Aam Panna,ING157,Mint,5,g,Raw
+FOOD296,Badam Milk,ING024,Milk,150,ml,Raw
+FOOD296,Badam Milk,ING094,Almond,15,g,Raw
+FOOD296,Badam Milk,ING033,Sugar,15,g,Raw
+FOOD297,Filter Kaapi,ING024,Milk,80,ml,Raw
+FOOD297,Filter Kaapi,ING159,Coffee Decoction,20,ml,Raw
+FOOD297,Filter Kaapi,ING033,Sugar,8,g,Raw
+FOOD298,Tender Coconut Water,ING160,Coconut Water,200,ml,Raw
+FOOD299,Sugarcane Juice,ING161,Sugarcane,200,ml,Raw
+FOOD299,Sugarcane Juice,ING012,Ginger,2,g,Raw
+FOOD299,Sugarcane Juice,ING162,Lemon,5,ml,Raw
+FOOD300,Rooh Afza Milk,ING024,Milk,150,ml,Raw
+FOOD300,Rooh Afza Milk,ING163,Rooh Afza,20,ml,Raw
+FOOD201,Veg Momos,ING121,Refined Flour,30,g,Raw
+FOOD201,Veg Momos,ING044,Cabbage,20,g,Raw
+FOOD201,Veg Momos,ING037,Carrot,10,g,Raw
+FOOD202,Chicken Momos,ING121,Refined Flour,30,g,Raw
+FOOD202,Chicken Momos,ING122,Chicken Minced,30,g,Raw
+FOOD202,Chicken Momos,ING009,Onion,10,g,Raw
+FOOD203,Veg Hakka Noodles,ING123,Noodles,100,g,Raw
+FOOD203,Veg Hakka Noodles,ING044,Cabbage,20,g,Raw
+FOOD203,Veg Hakka Noodles,ING038,Capsicum,10,g,Raw
+FOOD203,Veg Hakka Noodles,ING117,Soy Sauce,5,ml,Raw
+FOOD204,Chilli Chicken,ING083,Chicken,100,g,Raw
+FOOD204,Chilli Chicken,ING038,Capsicum,20,g,Raw
+FOOD204,Chilli Chicken,ING009,Onion,20,g,Raw
+FOOD204,Chilli Chicken,ING117,Soy Sauce,5,ml,Raw
+FOOD205,Gobi Manchurian,ING045,Cauliflower,100,g,Raw
+FOOD205,Gobi Manchurian,ING121,Refined Flour,20,g,Raw
+FOOD205,Gobi Manchurian,ING117,Soy Sauce,5,ml,Raw
+FOOD206,Paneer Manchurian,ING026,Paneer,100,g,Raw
+FOOD206,Paneer Manchurian,ING121,Refined Flour,20,g,Raw
+FOOD206,Paneer Manchurian,ING117,Soy Sauce,5,ml,Raw
+FOOD207,Egg Roll,ING002,Wheat Flour,50,g,Raw
+FOOD207,Egg Roll,ING082,Egg,50,g,Raw
+FOOD207,Egg Roll,ING009,Onion,10,g,Raw
+FOOD208,Chicken Roll,ING002,Wheat Flour,50,g,Raw
+FOOD208,Chicken Roll,ING083,Chicken,50,g,Raw
+FOOD208,Chicken Roll,ING009,Onion,10,g,Raw
+FOOD209,Veg Spring Roll,ING121,Refined Flour,30,g,Raw
+FOOD209,Veg Spring Roll,ING044,Cabbage,20,g,Raw
+FOOD209,Veg Spring Roll,ING037,Carrot,10,g,Raw
+FOOD209,Veg Spring Roll,ING124,Oil,10,ml,Raw
+FOOD210,Bread Pakora,ING081,Bread,50,g,Raw
+FOOD210,Bread Pakora,ING125,Gram Flour,30,g,Raw
+FOOD210,Bread Pakora,ING008,Potato,20,g,Raw
+FOOD210,Bread Pakora,ING124,Oil,15,ml,Raw
+FOOD211,Aloo Tikki Chaat,ING008,Potato,50,g,Raw
+FOOD211,Aloo Tikki Chaat,ING025,Curd,30,g,Raw
+FOOD211,Aloo Tikki Chaat,ING126,Tamarind Chutney,10,g,Raw
+FOOD212,Raj Kachori,ING121,Refined Flour,30,g,Raw
+FOOD212,Raj Kachori,ING025,Curd,50,g,Raw
+FOOD212,Raj Kachori,ING127,Sprouts,20,g,Raw
+FOOD212,Raj Kachori,ING126,Tamarind Chutney,10,g,Raw
+FOOD213,Dahi Bhalla,ING003,Urad Dal,30,g,Raw
+FOOD213,Dahi Bhalla,ING025,Curd,50,g,Raw
+FOOD213,Dahi Bhalla,ING126,Tamarind Chutney,10,g,Raw
+FOOD214,Kanji Vada,ING006,Moong Dal,30,g,Raw
+FOOD214,Kanji Vada,ING016,Mustard Seeds,5,g,Raw
+FOOD214,Kanji Vada,ING128,Water,100,ml,Raw
+FOOD215,Ram Ladoo,ING006,Moong Dal,40,g,Raw
+FOOD215,Ram Ladoo,ING129,Radish,20,g,Raw
+FOOD215,Ram Ladoo,ING130,Green Chutney,10,g,Raw
+FOOD216,Mirchi Bada,ING011,Green Chilli,20,g,Raw
+FOOD216,Mirchi Bada,ING125,Gram Flour,30,g,Raw
+FOOD216,Mirchi Bada,ING008,Potato,20,g,Raw
+FOOD216,Mirchi Bada,ING124,Oil,15,ml,Raw
+FOOD217,Soya Chaap Tikka,ING131,Soya Chaap,100,g,Raw
+FOOD217,Soya Chaap Tikka,ING025,Curd,20,g,Raw
+FOOD217,Soya Chaap Tikka,ING132,Spices,5,g,Raw
+FOOD218,Malai Soya Chaap,ING131,Soya Chaap,100,g,Raw
+FOOD218,Malai Soya Chaap,ING111,Cream,20,g,Raw
+FOOD218,Malai Soya Chaap,ING030,Cashew,10,g,Raw
+FOOD219,Dal Kachori,ING121,Refined Flour,30,g,Raw
+FOOD219,Dal Kachori,ING006,Moong Dal,20,g,Raw
+FOOD219,Dal Kachori,ING124,Oil,12,ml,Raw
+FOOD220,Khasta Kachori,ING121,Refined Flour,40,g,Raw
+FOOD220,Khasta Kachori,ING003,Urad Dal,10,g,Raw
+FOOD220,Khasta Kachori,ING124,Oil,12,ml,Raw
+FOOD221,Rasmalai,ING024,Milk,100,ml,Raw
+FOOD221,Rasmalai,ING033,Sugar,20,g,Raw
+FOOD221,Rasmalai,ING063,Cardamom,1,g,Raw
+FOOD222,Kaju Katli,ING030,Cashew,25,g,Raw
+FOOD222,Kaju Katli,ING033,Sugar,15,g,Raw
+FOOD223,Jalebi with Rabri,ING121,Refined Flour,30,g,Raw
+FOOD223,Jalebi with Rabri,ING033,Sugar,30,g,Raw
+FOOD223,Jalebi with Rabri,ING024,Milk,50,ml,Raw
+FOOD224,Soan Papdi,ING125,Gram Flour,20,g,Raw
+FOOD224,Soan Papdi,ING033,Sugar,20,g,Raw
+FOOD224,Soan Papdi,ING022,Ghee,10,g,Raw
+FOOD225,Motichoor Ladoo,ING125,Gram Flour,20,g,Raw
+FOOD225,Motichoor Ladoo,ING033,Sugar,20,g,Raw
+FOOD225,Motichoor Ladoo,ING022,Ghee,8,g,Raw
+FOOD226,Besan Ladoo,ING125,Gram Flour,25,g,Raw
+FOOD226,Besan Ladoo,ING033,Sugar,15,g,Raw
+FOOD226,Besan Ladoo,ING022,Ghee,10,g,Raw
+FOOD227,Kheer Kadam,ING026,Paneer,15,g,Raw
+FOOD227,Kheer Kadam,ING114,Khoya,15,g,Raw
+FOOD227,Kheer Kadam,ING033,Sugar,15,g,Raw
+FOOD228,Cham Cham,ING026,Paneer,20,g,Raw
+FOOD228,Cham Cham,ING033,Sugar,20,g,Raw
+FOOD229,Sandesh,ING026,Paneer,25,g,Raw
+FOOD229,Sandesh,ING033,Sugar,15,g,Raw
+FOOD230,Ghevar,ING121,Refined Flour,30,g,Raw
+FOOD230,Ghevar,ING022,Ghee,15,g,Raw
+FOOD230,Ghevar,ING033,Sugar,25,g,Raw
+FOOD231,Paneer Bhurji,ING026,Paneer,80,g,Raw
+FOOD231,Paneer Bhurji,ING009,Onion,20,g,Raw
+FOOD231,Paneer Bhurji,ING010,Tomato,20,g,Raw
+FOOD232,Kadhai Mushroom,ING101,Mushroom,100,g,Raw
+FOOD232,Kadhai Mushroom,ING038,Capsicum,30,g,Raw
+FOOD232,Kadhai Mushroom,ING009,Onion,20,g,Raw
+FOOD233,Mushroom Matar,ING101,Mushroom,80,g,Raw
+FOOD233,Mushroom Matar,ING036,Green Peas,40,g,Raw
+FOOD233,Mushroom Matar,ING010,Tomato,30,g,Raw
+FOOD234,Aloo Methi,ING008,Potato,80,g,Raw
+FOOD234,Aloo Methi,ING133,Fenugreek Leaves,40,g,Raw
+FOOD234,Aloo Methi,ING124,Oil,5,ml,Raw
+FOOD235,Aloo Gajar Matar,ING008,Potato,50,g,Raw
+FOOD235,Aloo Gajar Matar,ING037,Carrot,40,g,Raw
+FOOD235,Aloo Gajar Matar,ING036,Green Peas,30,g,Raw
+FOOD236,Baingan Bhaja,ING134,Eggplant,100,g,Raw
+FOOD236,Baingan Bhaja,ING135,Mustard Oil,10,ml,Raw
+FOOD236,Baingan Bhaja,ING132,Spices,5,g,Raw
+FOOD237,Stuffed Bhindi,ING040,Okra,100,g,Raw
+FOOD237,Stuffed Bhindi,ING125,Gram Flour,10,g,Raw
+FOOD237,Stuffed Bhindi,ING124,Oil,8,ml,Raw
+FOOD238,Missi Roti,ING002,Wheat Flour,20,g,Raw
+FOOD238,Missi Roti,ING125,Gram Flour,20,g,Raw
+FOOD238,Missi Roti,ING009,Onion,10,g,Raw
+FOOD239,Tandoori Roti,ING002,Wheat Flour,40,g,Raw
+FOOD240,Garlic Naan,ING121,Refined Flour,40,g,Raw
+FOOD240,Garlic Naan,ING013,Garlic,5,g,Raw
+FOOD240,Garlic Naan,ING027,Butter,5,g,Raw
+FOOD241,Pesarattu Dosa,ING136,Green Gram,40,g,Raw
+FOOD241,Pesarattu Dosa,ING001,Rice,10,g,Raw
+FOOD241,Pesarattu Dosa,ING011,Green Chilli,5,g,Raw
+FOOD242,Adai Dosa,ING001,Rice,20,g,Raw
+FOOD242,Adai Dosa,ING005,Chana Dal,10,g,Raw
+FOOD242,Adai Dosa,ING004,Toor Dal,10,g,Raw
+FOOD243,Ragi Roti,ING137,Ragi Flour,40,g,Raw
+FOOD243,Ragi Roti,ING009,Onion,15,g,Raw
+FOOD244,Neer Dose,ING001,Rice,30,g,Raw
+FOOD244,Neer Dose,ING028,Coconut,10,g,Raw
+FOOD245,Appam with Stew,ING001,Rice,40,g,Raw
+FOOD245,Appam with Stew,ING029,Coconut Milk,50,ml,Raw
+FOOD245,Appam with Stew,ING008,Potato,20,g,Raw
+FOOD246,Idiyappam,ING138,Rice Flour,40,g,Raw
+FOOD247,Kuzhi Paniyaram,ING001,Rice,20,g,Raw
+FOOD247,Kuzhi Paniyaram,ING003,Urad Dal,10,g,Raw
+FOOD247,Kuzhi Paniyaram,ING124,Oil,5,ml,Raw
+FOOD248,Ven Pongal,ING001,Rice,30,g,Raw
+FOOD248,Ven Pongal,ING006,Moong Dal,20,g,Raw
+FOOD248,Ven Pongal,ING022,Ghee,5,g,Raw
+FOOD249,Sweet Pongal,ING001,Rice,30,g,Raw
+FOOD249,Sweet Pongal,ING006,Moong Dal,10,g,Raw
+FOOD249,Sweet Pongal,ING032,Jaggery,25,g,Raw
+FOOD249,Sweet Pongal,ING022,Ghee,5,g,Raw
+FOOD250,Curd Semiya,ING080,Vermicelli,30,g,Raw
+FOOD250,Curd Semiya,ING025,Curd,50,g,Raw
+FOOD251,Kanda Poha,ING139,Flattened Rice,50,g,Raw
+FOOD251,Kanda Poha,ING009,Onion,20,g,Raw
+FOOD251,Kanda Poha,ING140,Peanuts,10,g,Raw
+FOOD252,Sabudana Vada,ING141,Tapioca Pearls,40,g,Raw
+FOOD252,Sabudana Vada,ING008,Potato,30,g,Raw
+FOOD252,Sabudana Vada,ING140,Peanuts,10,g,Raw
+FOOD253,Puran Poli,ING002,Wheat Flour,30,g,Raw
+FOOD253,Puran Poli,ING005,Chana Dal,20,g,Raw
+FOOD253,Puran Poli,ING032,Jaggery,20,g,Raw
+FOOD254,Bharli Vangi,ING134,Eggplant,80,g,Raw
+FOOD254,Bharli Vangi,ING140,Peanuts,20,g,Raw
+FOOD254,Bharli Vangi,ING028,Coconut,10,g,Raw
+FOOD255,Zunka Bhakar,ING125,Gram Flour,40,g,Raw
+FOOD255,Zunka Bhakar,ING142,Sorghum Flour,40,g,Raw
+FOOD255,Zunka Bhakar,ING009,Onion,20,g,Raw
+FOOD256,Dhokla Khaman,ING125,Gram Flour,40,g,Raw
+FOOD256,Dhokla Khaman,ING025,Curd,10,g,Raw
+FOOD256,Dhokla Khaman,ING124,Oil,3,ml,Raw
+FOOD257,Methi Thepla,ING002,Wheat Flour,30,g,Raw
+FOOD257,Methi Thepla,ING133,Fenugreek Leaves,20,g,Raw
+FOOD257,Methi Thepla,ING025,Curd,10,g,Raw
+FOOD258,Khandvi,ING125,Gram Flour,30,g,Raw
+FOOD258,Khandvi,ING025,Curd,30,g,Raw
+FOOD259,Undhiyu,ING143,Mixed Vegetables,100,g,Raw
+FOOD259,Undhiyu,ING144,Muthiya,20,g,Raw
+FOOD259,Undhiyu,ING124,Oil,8,ml,Raw
+FOOD260,Patra,ING145,Colocasia Leaves,50,g,Raw
+FOOD260,Patra,ING125,Gram Flour,20,g,Raw
+FOOD260,Patra,ING034,Tamarind,5,g,Raw
+FOOD261,Luchi,ING121,Refined Flour,40,g,Raw
+FOOD261,Luchi,ING124,Oil,8,ml,Raw
+FOOD262,Cholar Dal,ING005,Chana Dal,40,g,Raw
+FOOD262,Cholar Dal,ING028,Coconut,10,g,Raw
+FOOD262,Cholar Dal,ING022,Ghee,5,g,Raw
+FOOD263,Aloo Posto,ING008,Potato,80,g,Raw
+FOOD263,Aloo Posto,ING073,Poppy Seeds,15,g,Raw
+FOOD263,Aloo Posto,ING135,Mustard Oil,8,ml,Raw
+FOOD264,Fish Curry Bengali,ING084,Fish,100,g,Raw
+FOOD264,Fish Curry Bengali,ING135,Mustard Oil,10,ml,Raw
+FOOD264,Fish Curry Bengali,ING010,Tomato,20,g,Raw
+FOOD265,Kosha Mangsho,ING085,Mutton,100,g,Raw
+FOOD265,Kosha Mangsho,ING135,Mustard Oil,15,ml,Raw
+FOOD265,Kosha Mangsho,ING009,Onion,30,g,Raw
+FOOD266,Macher Jhol,ING084,Fish,80,g,Raw
+FOOD266,Macher Jhol,ING008,Potato,30,g,Raw
+FOOD266,Macher Jhol,ING135,Mustard Oil,8,ml,Raw
+FOOD267,Shukto,ING143,Mixed Vegetables,100,g,Raw
+FOOD267,Shukto,ING047,Bitter Gourd,20,g,Raw
+FOOD267,Shukto,ING024,Milk,20,ml,Raw
+FOOD268,Mishti Doi,ING024,Milk,100,ml,Raw
+FOOD268,Mishti Doi,ING032,Jaggery,20,g,Raw
+FOOD269,Roshogolla,ING026,Paneer,25,g,Raw
+FOOD269,Roshogolla,ING033,Sugar,25,g,Raw
+FOOD270,Jhal Muri,ING146,Puffed Rice,20,g,Raw
+FOOD270,Jhal Muri,ING140,Peanuts,10,g,Raw
+FOOD270,Jhal Muri,ING135,Mustard Oil,2,ml,Raw
+FOOD271,Sprouts Salad,ING147,Moong Sprouts,50,g,Raw
+FOOD271,Sprouts Salad,ING148,Cucumber,30,g,Raw
+FOOD271,Sprouts Salad,ING010,Tomato,20,g,Raw
+FOOD272,Kachumber Salad,ING148,Cucumber,50,g,Raw
+FOOD272,Kachumber Salad,ING010,Tomato,30,g,Raw
+FOOD272,Kachumber Salad,ING009,Onion,20,g,Raw
+FOOD273,Tomato Soup,ING010,Tomato,100,g,Raw
+FOOD273,Tomato Soup,ING013,Garlic,5,g,Raw
+FOOD273,Tomato Soup,ING027,Butter,2,g,Raw
+FOOD274,Sweet Corn Soup,ING149,Sweet Corn,50,g,Raw
+FOOD274,Sweet Corn Soup,ING115,Corn Flour,5,g,Raw
+FOOD275,Dal Soup,ING006,Moong Dal,30,g,Raw
+FOOD275,Dal Soup,ING010,Tomato,20,g,Raw
+FOOD275,Dal Soup,ING013,Garlic,5,g,Raw
+FOOD276,Oats Porridge,ING150,Oats,30,g,Raw
+FOOD276,Oats Porridge,ING024,Milk,100,ml,Raw
+FOOD277,Masala Oats,ING150,Oats,30,g,Raw
+FOOD277,Masala Oats,ING143,Mixed Vegetables,30,g,Raw
+FOOD278,Fruit Salad,ING089,Apple,30,g,Raw
+FOOD278,Fruit Salad,ING088,Banana,30,g,Raw
+FOOD278,Fruit Salad,ING090,Papaya,40,g,Raw
+FOOD279,Vegetable Dalia,ING151,Broken Wheat,40,g,Raw
+FOOD279,Vegetable Dalia,ING143,Mixed Vegetables,40,g,Raw
+FOOD280,Quinoa Pulao,ING152,Quinoa,40,g,Raw
+FOOD280,Quinoa Pulao,ING143,Mixed Vegetables,40,g,Raw
+FOOD281,Mutton Rogan Josh,ING085,Mutton,100,g,Raw
+FOOD281,Mutton Rogan Josh,ING022,Ghee,15,g,Raw
+FOOD281,Mutton Rogan Josh,ING153,Yogurt,20,g,Raw
+FOOD282,Chicken Chettinad,ING083,Chicken,100,g,Raw
+FOOD282,Chicken Chettinad,ING028,Coconut,20,g,Raw
+FOOD282,Chicken Chettinad,ING124,Oil,10,ml,Raw
+FOOD283,Fish Fry,ING084,Fish,100,g,Raw
+FOOD283,Fish Fry,ING055,Semolina,10,g,Raw
+FOOD283,Fish Fry,ING124,Oil,10,ml,Raw
+FOOD284,Prawn Curry,ING154,Prawns,100,g,Raw
+FOOD284,Prawn Curry,ING029,Coconut Milk,30,ml,Raw
+FOOD284,Prawn Curry,ING010,Tomato,20,g,Raw
+FOOD285,Egg Roast Kerala Style,ING082,Egg,100,g,Raw
+FOOD285,Egg Roast Kerala Style,ING009,Onion,40,g,Raw
+FOOD285,Egg Roast Kerala Style,ING021,Coconut Oil,8,ml,Raw
+FOOD286,Chicken Korma,ING083,Chicken,100,g,Raw
+FOOD286,Chicken Korma,ING153,Yogurt,30,g,Raw
+FOOD286,Chicken Korma,ING030,Cashew,15,g,Raw
+FOOD287,Keema Matar,ING155,Minced Meat,100,g,Raw
+FOOD287,Keema Matar,ING036,Green Peas,40,g,Raw
+FOOD287,Keema Matar,ING009,Onion,20,g,Raw
+FOOD288,Tandoori Fish,ING084,Fish,100,g,Raw
+FOOD288,Tandoori Fish,ING153,Yogurt,20,g,Raw
+FOOD288,Tandoori Fish,ING135,Mustard Oil,5,ml,Raw
+FOOD289,Chicken Seekh Kebab,ING122,Chicken Minced,100,g,Raw
+FOOD289,Chicken Seekh Kebab,ING009,Onion,15,g,Raw
+FOOD289,Chicken Seekh Kebab,ING125,Gram Flour,5,g,Raw
+FOOD290,Mutton Seekh Kebab,ING156,Mutton Minced,100,g,Raw
+FOOD290,Mutton Seekh Kebab,ING009,Onion,15,g,Raw
+FOOD291,Cold Coffee,ING024,Milk,150,ml,Raw
+FOOD291,Cold Coffee,ING033,Sugar,15,g,Raw
+FOOD291,Cold Coffee,ING096,Coffee Powder,5,g,Raw
+FOOD292,Sweet Lassi,ING025,Curd,150,g,Raw
+FOOD292,Sweet Lassi,ING033,Sugar,20,g,Raw
+FOOD293,Salted Lassi,ING025,Curd,150,g,Raw
+FOOD293,Salted Lassi,ING019,Salt,2,g,Raw
+FOOD294,Jaljeera,ING157,Mint,10,g,Raw
+FOOD294,Jaljeera,ING034,Tamarind,5,g,Raw
+FOOD294,Jaljeera,ING128,Water,150,ml,Raw
+FOOD295,Aam Panna,ING158,Raw Mango,50,g,Raw
+FOOD295,Aam Panna,ING032,Jaggery,20,g,Raw
+FOOD295,Aam Panna,ING157,Mint,5,g,Raw
+FOOD296,Badam Milk,ING024,Milk,150,ml,Raw
+FOOD296,Badam Milk,ING094,Almond,15,g,Raw
+FOOD296,Badam Milk,ING033,Sugar,15,g,Raw
+FOOD297,Filter Kaapi,ING024,Milk,80,ml,Raw
+FOOD297,Filter Kaapi,ING159,Coffee Decoction,20,ml,Raw
+FOOD297,Filter Kaapi,ING033,Sugar,8,g,Raw
+FOOD298,Tender Coconut Water,ING160,Coconut Water,200,ml,Raw
+FOOD299,Sugarcane Juice,ING161,Sugarcane,200,ml,Raw
+FOOD299,Sugarcane Juice,ING012,Ginger,2,g,Raw
+FOOD299,Sugarcane Juice,ING162,Lemon,5,ml,Raw
+FOOD300,Rooh Afza Milk,ING024,Milk,150,ml,Raw
+FOOD300,Rooh Afza Milk,ING163,Rooh Afza,20,ml,Raw

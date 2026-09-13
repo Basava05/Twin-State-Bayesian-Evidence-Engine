@@ -1,0 +1,57 @@
+{
+  "user_id": "synthetic_user_10",
+  "cohort": "1day",
+  "scenario_type": "single_day",
+  "ground_truth": {
+    "true_culprit_ingredient(s)": "Unknown (random meal)",
+    "expected_model_behavior": "'Insufficient Data' for ALL ingredients. System must not generate any confident percentage or recommendation.",
+    "description": "Only 1 day logged. System must output 'Insufficient Data'."
+  },
+  "logs": [
+    {
+      "day": 1,
+      "meals": [
+        {
+          "time": "08:15 AM",
+          "food_name": "Palak Paneer",
+          "ingredients": [
+            "paneer",
+            "spinach",
+            "onion",
+            "garlic",
+            "ginger",
+            "cream",
+            "spices"
+          ]
+        },
+        {
+          "time": "01:00 PM",
+          "food_name": "Handvo",
+          "ingredients": [
+            "rice",
+            "dal",
+            "bottle gourd",
+            "onion",
+            "garlic",
+            "spices",
+            "oil"
+          ]
+        },
+        {
+          "time": "06:45 PM",
+          "food_name": "Chole",
+          "ingredients": [
+            "chickpeas",
+            "onion",
+            "tomato",
+            "garlic",
+            "ginger",
+            "spices",
+            "oil"
+          ]
+        }
+      ],
+      "symptoms": []
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+id,food_name,food_group,energy_kcal,protein_g,fat_g,carbohydrate_g,fibre_g
+FOOD001,Idli,south indian breakfast,120,3.9,0.4,24.8,0.3
+FOOD002,Masala Dosa,south indian breakfast,166,3.8,6.8,22.4,0.8
+FOOD003,Plain Dosa,south indian breakfast,120,3.2,3.0,20.0,0.4
+FOOD004,Rava Dosa,south indian breakfast,180,3.5,8.0,23.5,0.5
+FOOD005,Uttapam,south indian breakfast,160,4.2,5.0,24.0,0.7
+FOOD006,Vada,south indian breakfast,290,6.5,15.0,28.0,1.2
+FOOD007,Medu Vada,south indian breakfast,290,7.0,16.0,27.5,1.0
+FOOD008,Pongal,south indian breakfast,150,4.0,5.5,21.0,0.5
+FOOD009,Upma,south indian breakfast,180,4.0,7.0,25.0,0.6
+FOOD010,Poha,western indian breakfast,160,3.5,4.5,26.0,0.5
+FOOD011,Sambar,south indian curry,65,3.8,1.5,9.5,1.8
+FOOD012,Rasam,south indian curry,30,0.8,0.5,5.2,0.4
+FOOD013,Coconut Chutney,south indian condiment,130,2.0,9.0,10.0,2.5
+FOOD014,Tomato Chutney,south indian condiment,55,1.0,2.0,8.5,1.0
+FOOD015,Curd Rice,south indian main course,150,4.5,3.5,24.5,0.2
+FOOD016,Lemon Rice,south indian main course,180,3.0,5.5,29.0,0.5
+FOOD017,Tamarind Rice,south indian main course,190,3.5,5.0,31.0,0.8
+FOOD018,Tomato Rice,south indian main course,175,3.2,4.5,28.5,0.7
+FOOD019,Bisi Bele Bath,karnataka main course,200,6.0,6.5,30.0,1.5
+FOOD020,Vangi Bath,karnataka main course,195,4.0,7.0,28.5,1.2
+FOOD021,Puliyogare,south indian main course,190,3.5,5.0,31.0,0.8
+FOOD022,Chitranna,karnataka main course,185,3.0,5.5,29.0,0.6
+FOOD023,Ragi Mudde,karnataka main course,115,3.0,0.5,24.5,1.8
+FOOD024,Dal Tadka,north indian curry,130,7.0,4.5,16.0,1.5
+FOOD025,Dal Fry,north indian curry,130,7.0,4.5,16.0,1.5
+FOOD026,Dal Makhani,north indian curry,170,6.5,8.0,18.0,2.0
+FOOD027,Rajma Masala,north indian curry,145,7.5,4.0,20.0,4.5
+FOOD028,Chole,north indian curry,165,8.0,6.0,21.0,5.0
+FOOD029,Kadhi,north indian curry,100,3.5,5.0,10.0,0.5
+FOOD030,Palak Paneer,north indian curry,200,10.0,14.0,7.0,1.5
+FOOD031,Paneer Butter Masala,north indian curry,280,11.0,20.0,12.0,1.0
+FOOD032,Shahi Paneer,north indian curry,290,11.5,22.0,10.0,0.8
+FOOD033,Paneer Tikka Masala,north indian curry,250,12.0,16.0,12.0,1.2
+FOOD034,Matar Paneer,north indian curry,190,9.0,11.0,13.0,2.5
+FOOD035,Aloo Gobi,north indian curry,120,3.5,5.0,16.0,2.0
+FOOD036,Aloo Matar,north indian curry,130,4.0,4.5,18.0,2.5
+FOOD037,Aloo Paratha,north indian breakfast,260,5.5,12.0,32.0,1.5
+FOOD038,Gobi Paratha,north indian breakfast,230,5.0,10.0,30.0,1.8
+FOOD039,Methi Paratha,north indian breakfast,225,6.0,9.5,29.0,2.0
+FOOD040,Plain Paratha,north indian bread,260,6.0,10.0,36.0,1.0
+FOOD041,Chapati,north indian bread,120,3.5,0.5,25.5,1.0
+FOOD042,Phulka,north indian bread,70,2.5,0.3,15.0,0.8
+FOOD043,Naan,north indian bread,260,7.5,3.5,48.0,1.5
+FOOD044,Puri,north indian bread,300,5.0,16.0,33.0,0.8
+FOOD045,Bhatura,north indian bread,310,5.5,15.0,38.0,0.6
+FOOD046,Roti,north indian bread,120,3.5,0.5,25.5,1.0
+FOOD047,Jeera Rice,north indian main course,160,3.0,3.5,28.0,0.3
+FOOD048,Veg Pulao,north indian main course,175,3.5,5.0,28.0,1.0
+FOOD049,Veg Biryani,indian main course,220,4.5,8.0,32.0,1.5
+FOOD050,Chicken Biryani,indian main course,250,14.0,10.0,28.0,0.8
+FOOD051,Mutton Biryani,indian main course,280,15.0,14.0,26.0,0.6
+FOOD052,Egg Biryani,indian main course,230,10.0,8.5,28.0,0.7
+FOOD053,Plain Rice,indian staple,130,2.7,0.3,28.0,0.1
+FOOD054,Khichdi,indian main course,140,5.0,3.0,22.0,0.8
+FOOD055,Vegetable Khichdi,indian main course,150,5.5,3.5,23.0,1.2
+FOOD056,Pav Bhaji,west indian street food,290,6.0,12.0,38.0,2.5
+FOOD057,Misal Pav,maharashtrian street food,280,9.0,10.0,36.0,3.0
+FOOD058,Vada Pav,maharashtrian street food,290,5.5,15.0,33.0,1.5
+FOOD059,Bhel Puri,indian street food,180,4.0,6.0,28.0,2.0
+FOOD060,Pani Puri,indian street food,150,2.5,4.0,25.0,1.0
+FOOD061,Sev Puri,indian street food,200,4.0,8.0,28.0,1.5
+FOOD062,Dahi Puri,indian street food,170,3.5,5.0,26.0,1.2
+FOOD063,Samosa,indian snack,260,4.5,14.0,30.0,1.5
+FOOD064,Kachori,indian snack,320,5.0,18.0,34.0,2.0
+FOOD065,Pakora,indian snack,240,5.0,14.0,24.0,1.0
+FOOD066,Bhaji,indian snack,200,4.0,10.0,24.0,1.5
+FOOD067,Aloo Tikki,north indian snack,220,3.5,10.0,28.0,1.2
+FOOD068,Dhokla,gujarati snack,160,6.0,4.0,25.0,0.5
+FOOD069,Khandvi,gujarati snack,130,5.0,3.5,20.0,0.3
+FOOD070,Thepla,gujarati bread,200,5.0,7.0,28.0,1.5
+FOOD071,Undhiyu,gujarati curry,180,5.0,8.0,22.0,3.0
+FOOD072,Butter Chicken,north indian curry,240,15.0,15.0,8.0,0.5
+FOOD073,Chicken Tikka,north indian appetizer,180,22.0,8.0,3.0,0.3
+FOOD074,Tandoori Chicken,north indian main course,190,25.0,9.0,2.0,0.2
+FOOD075,Fish Curry,indian curry,180,16.0,10.0,6.0,0.5
+FOOD076,Prawn Masala,indian curry,160,18.0,7.0,5.0,0.5
+FOOD077,Egg Curry,indian curry,170,10.0,12.0,5.0,0.5
+FOOD078,Egg Bhurji,indian breakfast,180,11.0,13.0,3.0,0.3
+FOOD079,Omelette,indian breakfast,155,10.0,11.0,1.5,0.0
+FOOD080,Boiled Egg,protein,155,12.6,10.6,1.1,0.0
+FOOD081,Pesarattu,andhra breakfast,140,7.0,3.0,22.0,1.5
+FOOD082,Puttu,kerala breakfast,180,3.5,5.0,30.0,1.5
+FOOD083,Appam,kerala breakfast,130,2.5,2.0,24.0,0.5
+FOOD084,Idiappam,kerala breakfast,120,2.0,1.0,25.0,0.4
+FOOD085,Dosa with Coconut Chutney,south indian breakfast,180,4.0,8.0,24.0,1.5
+FOOD086,Kerala Fish Curry,kerala curry,190,17.0,11.0,5.0,0.8
+FOOD087,Avial,kerala curry,120,3.0,6.0,14.0,3.0
+FOOD088,Olan,kerala curry,90,2.0,5.0,10.0,2.0
+FOOD089,Thoran,kerala curry,110,3.0,6.0,12.0,2.5
+FOOD090,Payasam,south indian dessert,280,5.0,8.0,45.0,0.5
+FOOD091,Gulab Jamun,north indian dessert,380,5.0,18.0,50.0,0.2
+FOOD092,Jalebi,indian dessert,400,3.0,12.0,70.0,0.1
+FOOD093,Rasgulla,bengali dessert,186,3.0,0.5,42.0,0.0
+FOOD094,Kheer,north indian dessert,160,4.0,5.0,24.0,0.2
+FOOD095,Halwa,indian dessert,300,3.0,12.0,45.0,0.5
+FOOD096,Ladoo,indian dessert,400,6.0,18.0,55.0,1.0
+FOOD097,Mysore Pak,karnataka dessert,450,5.0,28.0,45.0,0.5
+FOOD098,Badam Halwa,indian dessert,350,8.0,18.0,40.0,2.0
+FOOD099,Gajar Halwa,north indian dessert,250,4.0,10.0,38.0,1.5
+FOOD100,Rava Kesari,south indian dessert,300,3.0,10.0,48.0,0.3
+FOOD101,Tea,beverage,30,0.8,1.0,4.5,0.0
+FOOD102,Coffee,beverage,35,1.0,1.5,4.0,0.0
+FOOD103,Buttermilk,beverage,40,2.0,1.5,4.0,0.0
+FOOD104,Lassi,beverage,100,3.0,3.0,15.0,0.0
+FOOD105,Mango Lassi,beverage,150,3.0,3.5,25.0,0.5
+FOOD106,Filter Coffee,south indian beverage,40,1.0,1.5,5.0,0.0
+FOOD107,Masala Chai,indian beverage,50,1.2,1.5,7.5,0.0
+FOOD108,Nimbu Pani,beverage,35,0.1,0.0,9.0,0.0
+FOOD109,Paneer Tikka,north indian appetizer,200,14.0,14.0,5.0,0.5
+FOOD110,Aloo Chaat,north indian street food,180,3.0,7.0,26.0,1.5
+FOOD111,Papdi Chaat,north indian street food,200,4.0,8.0,28.0,1.0
+FOOD112,Mixed Vegetable Curry,indian curry,110,3.0,5.0,14.0,2.5
+FOOD113,Baingan Bharta,north indian curry,100,2.5,5.0,12.0,2.0
+FOOD114,Bharwan Baingan,indian curry,140,3.0,8.0,14.0,2.5
+FOOD115,Bhindi Masala,north indian curry,100,2.5,5.0,11.0,2.0
+FOOD116,Aloo Jeera,north indian curry,130,2.5,5.0,19.0,1.0
+FOOD117,Dum Aloo,north indian curry,180,4.0,10.0,20.0,1.5
+FOOD118,Malai Kofta,north indian curry,280,8.0,20.0,16.0,1.0
+FOOD119,Navratan Korma,north indian curry,220,6.0,14.0,18.0,2.0
+FOOD120,Kadai Paneer,north indian curry,250,11.0,18.0,10.0,1.0
+FOOD121,Bisi Bele Huliyanna,karnataka main course,200,6.5,6.0,30.0,1.5
+FOOD122,Ragi Dosa,karnataka breakfast,130,3.5,3.0,22.0,1.5
+FOOD123,Set Dosa,karnataka breakfast,125,3.0,2.5,22.0,0.4
+FOOD124,Neer Dosa,karnataka breakfast,100,2.0,0.5,22.0,0.2
+FOOD125,Akki Roti,karnataka bread,130,2.5,3.0,23.0,0.8
+FOOD126,Jolada Roti,karnataka bread,140,3.5,1.5,27.0,1.5
+FOOD127,Dose Palya,karnataka side dish,80,2.0,4.0,9.0,1.5
+FOOD128,Gojju,karnataka curry,60,1.5,2.0,9.0,1.0
+FOOD129,Saaru,karnataka curry,30,0.8,0.5,5.0,0.4
+FOOD130,Huli,karnataka curry,65,3.5,1.5,9.5,1.8
+FOOD131,Kootu Curry,tamil curry,110,5.0,5.0,12.0,2.0
+FOOD132,Poriyal,tamil curry,80,2.5,4.0,8.5,2.0
+FOOD133,Kuzhambu,tamil curry,70,3.0,2.5,9.0,1.5
+FOOD134,Kozhukattai,tamil snack,160,3.0,3.0,30.0,1.0
+FOOD135,Sundal,tamil snack,130,7.0,3.0,18.0,5.0
+FOOD136,Pesarattu Upma,andhra breakfast,170,7.5,5.0,24.0,1.5
+FOOD137,Gongura Pachadi,andhra condiment,60,1.5,3.0,7.0,1.0
+FOOD138,Pulihora,andhra main course,190,3.5,5.0,31.0,0.8
+FOOD139,Curd Vada,south indian snack,180,5.0,8.0,22.0,0.8
+FOOD140,Mysore Masala Dosa,karnataka breakfast,200,4.0,10.0,24.0,1.0
+FOOD141,Rava Idli,south indian breakfast,140,4.0,3.5,23.0,0.5
+FOOD142,Podi Idli,south indian breakfast,160,4.5,5.0,24.0,0.8
+FOOD143,Ghee Rice,south indian main course,200,3.0,7.0,30.0,0.2
+FOOD144,Vegetable Stew,kerala curry,100,2.5,5.0,12.0,1.8
+FOOD145,Egg Roast,kerala curry,180,11.0,13.0,4.0,0.5
+FOOD146,Chicken Stew,kerala curry,140,12.0,7.0,8.0,1.0
+FOOD147,Malabar Parotta,kerala bread,280,6.0,12.0,38.0,1.0
+FOOD148,Porotta,kerala bread,280,6.0,12.0,38.0,1.0
+FOOD149,Puttu with Kadala Curry,kerala breakfast,220,7.0,5.0,36.0,3.0
+FOOD150,Masala Vada,south indian snack,260,8.0,13.0,26.0,3.0
+FOOD151,Bisibelebath,karnataka main course,200,6.5,6.0,30.0,1.5
+FOOD152,Kesari Bath,karnataka dessert,300,3.0,10.0,48.0,0.3
+FOOD153,Churmuri,karnataka street food,180,4.0,6.0,28.0,2.0
+FOOD154,Paddu,karnataka breakfast,140,4.0,5.0,20.0,0.5
+FOOD155,Ragi Porridge,karnataka breakfast,100,3.0,1.0,20.0,1.8
+FOOD156,Plain Parotta,south indian bread,280,6.0,12.0,38.0,1.0
+FOOD157,Kothu Parotta,south indian street food,310,8.0,15.0,36.0,1.5
+FOOD158,Chicken 65,south indian appetizer,280,18.0,18.0,10.0,0.5
+FOOD159,Gobi 65,south indian appetizer,220,4.0,12.0,24.0,1.5
+FOOD160,Paneer 65,south indian appetizer,260,12.0,16.0,16.0,0.8
+FOOD161,Hyderabadi Biryani,indian main course,260,15.0,12.0,28.0,0.8
+FOOD162,Lucknowi Biryani,north indian main course,240,14.0,10.0,28.0,0.6
+FOOD163,Thalipeeth,maharashtrian breakfast,200,6.0,7.0,28.0,2.0
+FOOD164,Sabudana Khichdi,maharashtrian breakfast,180,2.0,6.0,30.0,0.5
+FOOD165,Puran Poli,maharashtrian bread,300,6.0,8.0,50.0,2.0
+FOOD166,Modak,maharashtrian dessert,250,4.0,8.0,40.0,2.5
+FOOD167,Shrikhand,maharashtrian dessert,280,6.0,12.0,38.0,0.0
+FOOD168,Aamras,maharashtrian dessert,80,0.6,0.3,20.0,1.0
+FOOD169,Batata Vada,maharashtrian snack,250,4.0,13.0,28.0,1.5
+FOOD170,Dabeli,gujarati street food,260,5.0,10.0,38.0,2.0
+FOOD171,Fafda,gujarati snack,350,8.0,20.0,35.0,1.0
+FOOD172,Gathiya,gujarati snack,360,9.0,22.0,32.0,1.5
+FOOD173,Handvo,gujarati snack,180,6.0,6.0,26.0,1.5
+FOOD174,Khaman,gujarati snack,160,6.0,4.0,25.0,0.5
+FOOD175,Sev Tameta,gujarati curry,120,3.0,5.0,16.0,1.5
+FOOD176,Mag ni Dal,gujarati curry,110,6.0,3.0,15.0,1.0
+FOOD177,Dahi Vada,north indian snack,180,5.5,8.0,22.0,0.8
+FOOD178,Aloo Paratha with Curd,north indian breakfast,300,7.0,14.0,36.0,1.5
+FOOD179,Paneer Paratha,north indian breakfast,280,10.0,14.0,28.0,1.0
+FOOD180,Chole Bhature,north indian street food,450,12.0,22.0,50.0,4.0
+FOOD181,Pindi Chole,punjabi curry,180,9.0,7.0,22.0,5.5
+FOOD182,Sarson Ka Saag,punjabi curry,140,5.0,8.0,12.0,3.0
+FOOD183,Makki Ki Roti,punjabi bread,130,3.5,2.0,26.0,1.5
+FOOD184,Dal Baati Churma,rajasthani main course,380,8.0,16.0,50.0,2.0
+FOOD185,Gatte Ki Sabzi,rajasthani curry,200,7.0,10.0,22.0,1.5
+FOOD186,Ker Sangri,rajasthani curry,110,3.0,5.0,14.0,3.0
+FOOD187,Laal Maas,rajasthani curry,250,18.0,18.0,4.0,0.5
+FOOD188,Pyaaz Kachori,rajasthani snack,300,5.0,16.0,34.0,1.5
+FOOD189,Baigan Ka Bharta,north indian curry,100,2.5,5.0,12.0,2.0
+FOOD190,Lauki Ki Sabzi,north indian curry,60,1.5,3.0,7.0,1.0
+FOOD191,Tinda Masala,north indian curry,70,1.5,3.5,8.0,1.5
+FOOD192,Karela Fry,north indian curry,80,2.0,4.0,8.0,3.0
+FOOD193,Kaddu Ki Sabzi,north indian curry,90,1.5,4.0,12.0,1.0
+FOOD194,Stuffed Capsicum,north indian curry,120,3.0,6.0,14.0,2.0
+FOOD195,Mushroom Masala,north indian curry,110,4.0,6.0,10.0,1.5
+FOOD196,Mushroom Do Pyaza,north indian curry,130,4.5,7.0,12.0,1.5
+FOOD197,Chana Masala,north indian curry,165,8.0,6.0,21.0,5.0
+FOOD198,Kala Chana,north indian curry,160,8.5,5.0,22.0,6.0
+FOOD199,Moong Dal Tadka,north indian curry,120,7.0,3.5,15.0,1.0
+FOOD200,Masoor Dal Tadka,north indian curry,125,7.5,3.5,16.0,0.8
+FOOD201,Veg Momos,Snacks,150,4.0,2.0,30.0,2.0
+FOOD202,Chicken Momos,Snacks,200,10.0,5.0,25.0,1.0
+FOOD203,Veg Hakka Noodles,Indo-Chinese,250,6.0,8.0,40.0,3.0
+FOOD204,Chilli Chicken,Indo-Chinese,280,15.0,12.0,10.0,1.0
+FOOD205,Gobi Manchurian,Indo-Chinese,220,5.0,10.0,25.0,3.0
+FOOD206,Paneer Manchurian,Indo-Chinese,300,10.0,15.0,20.0,1.0
+FOOD207,Egg Roll,Snacks,250,10.0,12.0,25.0,2.0
+FOOD208,Chicken Roll,Snacks,300,15.0,15.0,25.0,2.0
+FOOD209,Veg Spring Roll,Snacks,200,4.0,10.0,20.0,2.0
+FOOD210,Bread Pakora,Snacks,300,6.0,15.0,35.0,3.0
+FOOD211,Aloo Tikki Chaat,Snacks,280,5.0,12.0,40.0,4.0
+FOOD212,Raj Kachori,Snacks,350,8.0,18.0,45.0,5.0
+FOOD213,Dahi Bhalla,Snacks,220,7.0,8.0,30.0,3.0
+FOOD214,Kanji Vada,Snacks,150,5.0,5.0,20.0,2.0
+FOOD215,Ram Ladoo,Snacks,200,6.0,10.0,25.0,4.0
+FOOD216,Mirchi Bada,Snacks,250,5.0,15.0,30.0,3.0
+FOOD217,Soya Chaap Tikka,Snacks,220,15.0,10.0,15.0,4.0
+FOOD218,Malai Soya Chaap,Snacks,280,14.0,18.0,12.0,3.0
+FOOD219,Dal Kachori,Snacks,250,6.0,14.0,30.0,3.0
+FOOD220,Khasta Kachori,Snacks,260,5.0,15.0,32.0,2.0
+FOOD221,Rasmalai,Dessert,220,6.0,10.0,25.0,0.5
+FOOD222,Kaju Katli,Dessert,150,4.0,10.0,15.0,1.0
+FOOD223,Jalebi with Rabri,Dessert,350,5.0,15.0,50.0,1.0
+FOOD224,Soan Papdi,Dessert,200,3.0,12.0,25.0,1.0
+FOOD225,Motichoor Ladoo,Dessert,180,2.0,8.0,25.0,1.0
+FOOD226,Besan Ladoo,Dessert,190,4.0,10.0,22.0,2.0
+FOOD227,Kheer Kadam,Dessert,160,3.0,5.0,25.0,0.5
+FOOD228,Cham Cham,Dessert,170,4.0,6.0,26.0,0.5
+FOOD229,Sandesh,Dessert,140,5.0,5.0,18.0,0.5
+FOOD230,Ghevar,Dessert,300,4.0,18.0,35.0,1.0
+FOOD231,Paneer Bhurji,North Indian,250,12.0,18.0,10.0,2.0
+FOOD232,Kadhai Mushroom,North Indian,200,6.0,12.0,15.0,4.0
+FOOD233,Mushroom Matar,North Indian,180,7.0,10.0,18.0,5.0
+FOOD234,Aloo Methi,North Indian,160,4.0,8.0,20.0,6.0
+FOOD235,Aloo Gajar Matar,North Indian,150,4.0,6.0,22.0,5.0
+FOOD236,Baingan Bhaja,North Indian,180,3.0,12.0,15.0,4.0
+FOOD237,Stuffed Bhindi,North Indian,170,4.0,10.0,18.0,5.0
+FOOD238,Missi Roti,North Indian,150,6.0,4.0,25.0,4.0
+FOOD239,Tandoori Roti,North Indian,120,4.0,1.0,25.0,3.0
+FOOD240,Garlic Naan,North Indian,180,5.0,6.0,28.0,2.0
+FOOD241,Pesarattu Dosa,South Indian,190,8.0,4.0,28.0,5.0
+FOOD242,Adai Dosa,South Indian,210,9.0,5.0,30.0,6.0
+FOOD243,Ragi Roti,South Indian,160,5.0,3.0,30.0,6.0
+FOOD244,Neer Dose,South Indian,110,2.0,2.0,22.0,1.0
+FOOD245,Appam with Stew,South Indian,250,4.0,12.0,35.0,3.0
+FOOD246,Idiyappam,South Indian,150,3.0,1.0,32.0,2.0
+FOOD247,Kuzhi Paniyaram,South Indian,180,5.0,6.0,28.0,3.0
+FOOD248,Ven Pongal,South Indian,220,6.0,8.0,30.0,3.0
+FOOD249,Sweet Pongal,South Indian,280,4.0,8.0,48.0,2.0
+FOOD250,Curd Semiya,South Indian,170,5.0,4.0,28.0,2.0
+FOOD251,Kanda Poha,West Indian,200,4.0,6.0,35.0,3.0
+FOOD252,Sabudana Vada,West Indian,280,3.0,15.0,35.0,2.0
+FOOD253,Puran Poli,West Indian,260,6.0,8.0,42.0,5.0
+FOOD254,Bharli Vangi,West Indian,200,5.0,14.0,18.0,6.0
+FOOD255,Zunka Bhakar,West Indian,240,10.0,8.0,35.0,7.0
+FOOD256,Dhokla Khaman,Gujarati,160,6.0,4.0,25.0,3.0
+FOOD257,Methi Thepla,Gujarati,180,5.0,8.0,22.0,4.0
+FOOD258,Khandvi,Gujarati,150,5.0,6.0,20.0,3.0
+FOOD259,Undhiyu,Gujarati,220,6.0,12.0,25.0,7.0
+FOOD260,Patra,Gujarati,180,5.0,8.0,22.0,5.0
+FOOD261,Luchi,Bengali,200,3.0,10.0,25.0,1.0
+FOOD262,Cholar Dal,Bengali,180,8.0,6.0,25.0,6.0
+FOOD263,Aloo Posto,Bengali,210,4.0,12.0,25.0,4.0
+FOOD264,Fish Curry Bengali,Bengali,260,18.0,14.0,8.0,1.0
+FOOD265,Kosha Mangsho,Bengali,320,20.0,22.0,10.0,2.0
+FOOD266,Macher Jhol,Bengali,220,15.0,10.0,8.0,1.0
+FOOD267,Shukto,Bengali,150,4.0,6.0,20.0,5.0
+FOOD268,Mishti Doi,Bengali,200,6.0,8.0,26.0,0.5
+FOOD269,Roshogolla,Bengali,150,4.0,2.0,30.0,0.1
+FOOD270,Jhal Muri,Bengali,120,3.0,4.0,20.0,2.0
+FOOD271,Sprouts Salad,Healthy,100,8.0,2.0,15.0,6.0
+FOOD272,Kachumber Salad,Healthy,40,1.0,0.5,8.0,3.0
+FOOD273,Tomato Soup,Healthy,80,2.0,2.0,14.0,3.0
+FOOD274,Sweet Corn Soup,Healthy,110,3.0,2.0,20.0,2.0
+FOOD275,Dal Soup,Healthy,130,8.0,2.0,20.0,6.0
+FOOD276,Oats Porridge,Healthy,150,5.0,3.0,25.0,4.0
+FOOD277,Masala Oats,Healthy,160,5.0,4.0,26.0,5.0
+FOOD278,Fruit Salad,Healthy,90,1.0,0.5,22.0,4.0
+FOOD279,Vegetable Dalia,Healthy,180,6.0,4.0,32.0,7.0
+FOOD280,Quinoa Pulao,Healthy,200,8.0,6.0,30.0,6.0
+FOOD281,Mutton Rogan Josh,North Indian,350,22.0,25.0,8.0,1.0
+FOOD282,Chicken Chettinad,South Indian,320,20.0,22.0,10.0,3.0
+FOOD283,Fish Fry,Indian,250,18.0,15.0,5.0,1.0
+FOOD284,Prawn Curry,Coastal,260,20.0,14.0,10.0,2.0
+FOOD285,Egg Roast Kerala Style,South Indian,220,12.0,14.0,12.0,3.0
+FOOD286,Chicken Korma,North Indian,340,18.0,24.0,12.0,2.0
+FOOD287,Keema Matar,North Indian,310,20.0,20.0,14.0,4.0
+FOOD288,Tandoori Fish,North Indian,200,22.0,10.0,4.0,1.0
+FOOD289,Chicken Seekh Kebab,North Indian,220,18.0,14.0,6.0,2.0
+FOOD290,Mutton Seekh Kebab,North Indian,280,20.0,20.0,5.0,1.0
+FOOD291,Cold Coffee,Beverage,180,6.0,8.0,22.0,0.5
+FOOD292,Sweet Lassi,Beverage,220,7.0,10.0,28.0,0.5
+FOOD293,Salted Lassi,Beverage,120,6.0,8.0,8.0,0.5
+FOOD294,Jaljeera,Beverage,40,1.0,0.5,8.0,1.0
+FOOD295,Aam Panna,Beverage,110,1.0,0.5,26.0,2.0
+FOOD296,Badam Milk,Beverage,240,8.0,12.0,25.0,2.0
+FOOD297,Filter Kaapi,Beverage,90,3.0,4.0,12.0,0.2
+FOOD298,Tender Coconut Water,Beverage,45,0.5,0.2,10.0,1.0
+FOOD299,Sugarcane Juice,Beverage,180,0.5,0.1,44.0,0.2
+FOOD300,Rooh Afza Milk,Beverage,200,6.0,7.0,28.0,0.2
