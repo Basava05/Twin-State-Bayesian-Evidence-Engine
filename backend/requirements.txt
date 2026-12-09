@@ -15,6 +15,9 @@ bcrypt==3.2.2
 python-multipart==0.0.9
 
 # LLM / AI
+langchain-core==1.2.18
+langgraph==1.0.10
+langsmith==0.4.37             # Disable tracing in chat; compatible with pinned Pydantic
 google-generativeai==0.7.2
 sentence-transformers==3.0.1
 torch==2.3.1
