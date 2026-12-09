@@ -16,7 +16,6 @@ It never touches the statistical calculations.
 """
 from __future__ import annotations
 
-import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -31,6 +30,7 @@ from app.evidence.engine import (
     is_red_flag_symptom, EvidenceRecord
 )
 from app.llm.factory import get_llm_provider
+from app.services.chat_explanation import explain_chat_evidence
 from app.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -408,52 +408,13 @@ class RAGService:
             "limitations": limitations,
         }
 
-        # ── Step 8: LLM generates natural language explanation ─────────────────
-        reasoning_system = (PROMPTS_DIR / "reasoning_v1.txt").read_text()
-        reasoning_prompt = f"""
-User asked: {message}
-
-Evidence context (retrieved from the user's personal history — do not invent anything beyond this):
-{json.dumps(evidence_context, indent=2, default=str)}
-
-Generate a recommendation response following the system instructions.
-"""
-        ai_text = ""
-        try:
-            ai_response = await llm.complete(reasoning_prompt, system=reasoning_system)
-            ai_text = ai_response.content
-        except Exception as e:
-            logger.error("llm_reasoning_failed", error=str(e))
-            # Build a deterministic response from the evidence data directly —
-            # no LLM needed, no misleading "overloaded" message.
-            food_names = ", ".join(mentioned_foods) if mentioned_foods else "this food"
-            
-            rec_type_formatted = rec_type_str.replace("_", " ")
-            ai_text = f"Here is what your personal food log shows for {food_names}:\n\n"
-            ai_text += f"Status: {rec_type_formatted}\n\n"
-            
-            if evidence_context.get("evidence_records"):
-                for record in evidence_context["evidence_records"]:
-                    ing_name = record.get("ingredient_name", "Unknown")
-                    rate = record.get("reaction_rate", 0)
-                    exposures = record.get("exposure_count", 0)
-                    ci = record.get("credible_interval_95", {})
-                    ci_str = ""
-                    if ci:
-                        ci_str = f" (95% CI: {ci.get('lower', '?')}-{ci.get('upper', '?')})"
-                    ai_text += f"- {ing_name}: {rate}% reaction rate over {exposures} exposures{ci_str}\n"
-            else:
-                ai_text += "You have no logged history for this food yet. Try logging it next time you eat it, and note any symptoms afterward.\n"
-            
-            if evidence_context.get("limitations"):
-                ai_text += "\nLimitations:\n"
-                for lim in evidence_context["limitations"]:
-                    ai_text += f"- {lim}\n"
-                    
-            if evidence_context.get("co_occurrence_warnings"):
-                ai_text += "\nNote:\n"
-                for warn in evidence_context["co_occurrence_warnings"]:
-                    ai_text += f"- {warn}\n"
+        # ── Step 8: Explain the already-computed evidence ───────────────────
+        ai_text = await explain_chat_evidence(
+            message=message,
+            evidence=evidence_context,
+            food_names=", ".join(mentioned_foods) if mentioned_foods else "this food",
+            provider=llm,
+        )
 
         # ── Step 9: Persist recommendation + chat messages ────────────────────
         session = await self._get_or_create_session(user_id, session_id, message)
