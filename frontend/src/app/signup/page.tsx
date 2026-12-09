@@ -22,7 +22,7 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8000/api/auth/register", {
+      const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -40,7 +40,7 @@ export default function SignupPage() {
         const err = await res.json();
         setError(err.detail || "Error creating account");
       }
-    } catch (err) {
+    } catch {
       setError("An error occurred during signup.");
     } finally {
       setLoading(false);

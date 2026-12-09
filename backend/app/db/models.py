@@ -266,6 +266,8 @@ class MealLog(Document):
     # Resolved food reference (None if food not yet in DB)
     food_id: Optional[str] = None
     food_name_raw: str   # always stored verbatim
+    # None denotes historical entries logged before snapshotting.
+    ingredient_snapshot: Optional[list[FoodIngredientEntry]] = None
 
     meal_type: MealType
     portion_description: Optional[str] = None
@@ -308,6 +310,8 @@ class SymptomLog(Document):
 
     # Linked meal IDs (set by the journal entry flow)
     linked_meal_ids: list[str] = Field(default_factory=list)
+    # None means manually linked or an older record with unknown provenance.
+    auto_link_lookback_hours: Optional[int] = None
 
     logged_at: datetime
     created_at: datetime = Field(default_factory=utcnow)

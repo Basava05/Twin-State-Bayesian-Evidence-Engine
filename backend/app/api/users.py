@@ -2,16 +2,45 @@
 Users router — user profile endpoints.
 """
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import Response
 import json
 from pydantic import BaseModel
 from typing import Optional, Any
 from app.core.dependencies import get_current_user
 from app.db.models import (
-    User, MealLog, SymptomLog, SleepLog, StressLog, WaterLog, ExerciseLog, IngredientEvidence
+    AIRecommendation,
+    ChatMessage,
+    ChatSession,
+    ContextLog,
+    ExerciseLog,
+    IngredientEvidence,
+    MealLog,
+    MedicineLog,
+    SleepLog,
+    StressLog,
+    SymptomLog,
+    User,
+    WaterLog,
 )
 
 router = APIRouter()
+
+# Keep export and deletion in sync. Only documents owned by a user belong here;
+# the shared food, ingredient, and embedding catalogs are not account records.
+_USER_DATA_COLLECTIONS = (
+    ("meal_logs", MealLog),
+    ("symptom_logs", SymptomLog),
+    ("context_logs", ContextLog),
+    ("sleep_logs", SleepLog),
+    ("stress_logs", StressLog),
+    ("water_logs", WaterLog),
+    ("exercise_logs", ExerciseLog),
+    ("medicine_logs", MedicineLog),
+    ("ingredient_evidences", IngredientEvidence),
+    ("chat_messages", ChatMessage),
+    ("chat_sessions", ChatSession),
+    ("ai_recommendations", AIRecommendation),
+)
 
 
 class UserProfileUpdate(BaseModel):
@@ -65,55 +94,36 @@ async def update_current_user_profile(
 @router.get("/export")
 async def export_user_data(user: User = Depends(get_current_user)):
     """Fetch all user data and return as a downloadable JSON file."""
-    user_id = user.id
-    
-    meal_logs = await MealLog.find(MealLog.user_id == user_id).to_list()
-    symptom_logs = await SymptomLog.find(SymptomLog.user_id == user_id).to_list()
-    sleep_logs = await SleepLog.find(SleepLog.user_id == user_id).to_list()
-    stress_logs = await StressLog.find(StressLog.user_id == user_id).to_list()
-    water_logs = await WaterLog.find(WaterLog.user_id == user_id).to_list()
-    exercise_logs = await ExerciseLog.find(ExerciseLog.user_id == user_id).to_list()
-    evidences = await IngredientEvidence.find(IngredientEvidence.user_id == user_id).to_list()
-    
+    owner = {"user_id": user.id}
     export_data = {
         "user_profile": {
             "id": user.id,
             "email": user.email,
             "full_name": user.full_name,
             "profile": user.profile,
-            "created_at": user.created_at.isoformat() if hasattr(user, "created_at") else None,
+            "created_at": user.created_at.isoformat() if user.created_at else None,
+        }
+    }
+    for key, document in _USER_DATA_COLLECTIONS:
+        owned_records = await document.find(owner).to_list()
+        export_data[key] = [record.model_dump(mode="json") for record in owned_records]
+
+    return Response(
+        content=json.dumps(export_data, indent=4, default=str),
+        media_type="application/json",
+        headers={
+            "Content-Disposition": 'attachment; filename="my_data.json"',
+            "Cache-Control": "no-store",
         },
-        "meal_logs": [log.model_dump(mode="json") for log in meal_logs],
-        "symptom_logs": [log.model_dump(mode="json") for log in symptom_logs],
-        "sleep_logs": [log.model_dump(mode="json") for log in sleep_logs],
-        "stress_logs": [log.model_dump(mode="json") for log in stress_logs],
-        "water_logs": [log.model_dump(mode="json") for log in water_logs],
-        "exercise_logs": [log.model_dump(mode="json") for log in exercise_logs],
-        "ingredient_evidences": [log.model_dump(mode="json") for log in evidences],
-    }
-    
-    headers = {
-        "Content-Disposition": 'attachment; filename="my_data.json"'
-    }
-    
-    formatted_json = json.dumps(export_data, indent=4, default=str)
-    return Response(content=formatted_json, media_type="application/json", headers=headers)
+    )
 
 
 @router.delete("/delete-account")
 async def delete_user_account(user: User = Depends(get_current_user)):
-    """Delete all documents belonging to the user across all collections."""
-    user_id = user.id
-    
-    await MealLog.find(MealLog.user_id == user_id).delete()
-    await SymptomLog.find(SymptomLog.user_id == user_id).delete()
-    await SleepLog.find(SleepLog.user_id == user_id).delete()
-    await StressLog.find(StressLog.user_id == user_id).delete()
-    await WaterLog.find(WaterLog.user_id == user_id).delete()
-    await ExerciseLog.find(ExerciseLog.user_id == user_id).delete()
-    await IngredientEvidence.find(IngredientEvidence.user_id == user_id).delete()
-    
-    # Finally, delete the user document itself
+    """Delete account-owned documents and then the account itself."""
+    owner = {"user_id": user.id}
+    for _, document in _USER_DATA_COLLECTIONS:
+        await document.find(owner).delete()
+
     await user.delete()
-    
-    return {"message": "Your account and all associated data have been permanently deleted."}
+    return {"message": "Your account and its stored records have been deleted."}

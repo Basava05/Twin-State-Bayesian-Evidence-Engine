@@ -1,13 +1,25 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Search, Plus, Calendar, Activity, Utensils, Trash2, Edit2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import type { Dashboard, DashboardMeal, DashboardSymptom } from "@/lib/dashboard";
+
+type TimelineEvent =
+  | (DashboardMeal & { type: "meal"; time: Date })
+  | (DashboardSymptom & { type: "symptom"; time: Date });
+
+type QuickLogs = {
+  sleep: { hours_slept: number; quality_score: number };
+  stress: { stress_level: number };
+  water: { glasses_consumed: number };
+  exercise: { type: string; duration_minutes: number };
+};
 
 export default function JournalPage() {
-  const { user, token } = useAuth();
+  const { user, token, isLoading } = useAuth();
   const router = useRouter();
 
   const [activeTab, setActiveTab] = useState<"meal" | "symptom" | "sleep" | "stress" | "water" | "exercise">("meal");
@@ -30,46 +42,48 @@ export default function JournalPage() {
   const [exerciseMinutes, setExerciseMinutes] = useState(30);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [timelineEvents, setTimelineEvents] = useState<any[]>([]);
+  const [timelineEvents, setTimelineEvents] = useState<TimelineEvent[]>([]);
   const [loadingTimeline, setLoadingTimeline] = useState(true);
 
   // Edit State
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
+  const editingTime = timelineEvents.find((event) => event.id === editingEventId)?.time;
 
-  const fetchTimeline = async () => {
-    if (!token) {
-      setTimelineEvents([]);
-      setLoadingTimeline(false);
-      return;
-    }
+  const fetchTimeline = useCallback(async (signal?: AbortSignal) => {
+    if (!token) return;
     try {
-      const res = await fetch("http://localhost:8000/api/insights/dashboard", {
-        headers: { Authorization: `Bearer ${token}` }
+      const res = await fetch("/api/insights/dashboard", {
+        headers: { Authorization: `Bearer ${token}` },
+        signal,
       });
       if (!res.ok) return;
-      const data = await res.json();
+      const data: Dashboard = await res.json();
       
-      const meals = (data.today?.meals || []).map((m: any) => {
+      const meals = (data.today?.meals || []).map((m) => {
         const timeStr = m.logged_at.endsWith("Z") || m.logged_at.includes("+") ? m.logged_at : m.logged_at + "Z";
-        return { ...m, type: "meal", time: new Date(timeStr) };
+        return { ...m, type: "meal" as const, time: new Date(timeStr) };
       });
-      const symptoms = (data.today?.symptoms || []).map((s: any) => {
+      const symptoms = (data.today?.symptoms || []).map((s) => {
         const timeStr = s.logged_at.endsWith("Z") || s.logged_at.includes("+") ? s.logged_at : s.logged_at + "Z";
-        return { ...s, type: "symptom", time: new Date(timeStr) };
+        return { ...s, type: "symptom" as const, time: new Date(timeStr) };
       });
       
       const allEvents = [...meals, ...symptoms].sort((a, b) => b.time.getTime() - a.time.getTime());
-      setTimelineEvents(allEvents);
+      if (!signal?.aborted) setTimelineEvents(allEvents);
     } catch (err) {
-      console.error("Failed to fetch timeline", err);
+      if (!signal?.aborted) console.error("Failed to fetch timeline", err);
     } finally {
-      setLoadingTimeline(false);
+      if (!signal?.aborted) setLoadingTimeline(false);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
-    fetchTimeline();
-  }, [token]);
+    const controller = new AbortController();
+    void Promise.resolve().then(() => {
+      if (!controller.signal.aborted) return fetchTimeline(controller.signal);
+    });
+    return () => controller.abort();
+  }, [fetchTimeline]);
 
   const handleLogMeal = async () => {
     if (!user) {
@@ -80,15 +94,17 @@ export default function JournalPage() {
     setIsSubmitting(true);
     
     try {
-      const today = new Date();
+      const today = editingTime ? new Date(editingTime) : new Date();
       let hours = parseInt(mealHour, 10);
       if (mealAmPm === "PM" && hours !== 12) hours += 12;
       if (mealAmPm === "AM" && hours === 12) hours = 0;
-      today.setHours(hours, parseInt(mealMinute, 10), 0);
+      if (!editingTime || hours !== today.getHours() || Number(mealMinute) !== today.getMinutes()) {
+        today.setHours(hours, Number(mealMinute), 0, 0);
+      }
 
       const url = editingEventId 
-        ? `http://localhost:8000/api/journal/meals/${editingEventId}`
-        : "http://localhost:8000/api/journal/meal";
+        ? `/api/journal/meals/${editingEventId}`
+        : "/api/journal/meal";
         
       const method = editingEventId ? "PUT" : "POST";
 
@@ -128,15 +144,17 @@ export default function JournalPage() {
     
     try {
       const scaledSeverity = Math.max(1, Math.ceil(symptomSeverity / 2.5));
-      const today = new Date();
+      const today = editingTime ? new Date(editingTime) : new Date();
       let hours = parseInt(symptomHour, 10);
       if (symptomAmPm === "PM" && hours !== 12) hours += 12;
       if (symptomAmPm === "AM" && hours === 12) hours = 0;
-      today.setHours(hours, parseInt(symptomMinute, 10), 0);
+      if (!editingTime || hours !== today.getHours() || Number(symptomMinute) !== today.getMinutes()) {
+        today.setHours(hours, Number(symptomMinute), 0, 0);
+      }
 
       const url = editingEventId 
-        ? `http://localhost:8000/api/journal/symptoms/${editingEventId}`
-        : "http://localhost:8000/api/journal/symptom";
+        ? `/api/journal/symptoms/${editingEventId}`
+        : "/api/journal/symptom";
         
       const method = editingEventId ? "PUT" : "POST";
 
@@ -167,14 +185,14 @@ export default function JournalPage() {
     }
   };
 
-  const handleQuickLog = async (type: string, payload: any) => {
+  const handleQuickLog = async <Kind extends keyof QuickLogs>(type: Kind, payload: QuickLogs[Kind]) => {
     if (!user) {
       router.push("/login");
       return;
     }
     setIsSubmitting(true);
     try {
-      const res = await fetch(`http://localhost:8000/api/journal/${type}`, {
+      const res = await fetch(`/api/journal/${type}`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -201,8 +219,8 @@ export default function JournalPage() {
     if (!confirm("Are you sure you want to delete this?")) return;
     try {
       const url = type === "meal" 
-        ? `http://localhost:8000/api/journal/meals/${id}`
-        : `http://localhost:8000/api/journal/symptoms/${id}`;
+        ? `/api/journal/meals/${id}`
+        : `/api/journal/symptoms/${id}`;
         
       const res = await fetch(url, {
         method: "DELETE",
@@ -214,7 +232,7 @@ export default function JournalPage() {
     }
   };
 
-  const handleEdit = (event: any) => {
+  const handleEdit = (event: TimelineEvent) => {
     setActiveTab(event.type);
     setEditingEventId(event.id);
     
@@ -224,7 +242,7 @@ export default function JournalPage() {
     hours = hours % 12 || 12;
     
     if (event.type === "meal") {
-      setMealName(event.food_name || event.food_name_raw);
+      setMealName(event.food_name_raw);
       setMealHour(hours.toString().padStart(2, '0'));
       setMealMinute(time.getMinutes().toString().padStart(2, '0'));
       setMealAmPm(ampm);
@@ -566,7 +584,7 @@ export default function JournalPage() {
         <div className="p-6 border-b border-white/10 flex items-center justify-between bg-black/10">
           <h2 className="text-xl font-bold flex items-center gap-2">
             <Calendar className="text-primary" />
-            Today's Timeline
+            Today&apos;s Timeline
           </h2>
         </div>
         <div className="flex-1 p-8 overflow-y-auto relative">
@@ -574,7 +592,7 @@ export default function JournalPage() {
           <div className="absolute top-0 bottom-0 left-[2.4rem] w-px bg-white/10" />
 
           <div className="space-y-8 relative">
-            {loadingTimeline ? (
+            {isLoading || (token && loadingTimeline) ? (
               <div className="text-center py-10 text-muted-foreground">Loading timeline...</div>
             ) : !user ? (
               <div className="text-center py-10 text-muted-foreground">Please log in to see your timeline.</div>

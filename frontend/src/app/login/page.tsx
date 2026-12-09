@@ -25,7 +25,7 @@ export default function LoginPage() {
       formData.append("username", email);
       formData.append("password", password);
 
-      const res = await fetch("http://localhost:8000/api/auth/login", {
+      const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData,
@@ -39,7 +39,7 @@ export default function LoginPage() {
         const err = await res.json();
         setError(err.detail || "Invalid credentials");
       }
-    } catch (err) {
+    } catch {
       setError("An error occurred during login.");
     } finally {
       setLoading(false);
@@ -119,7 +119,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link href="/signup" className="text-primary hover:text-primary/80 font-medium transition-colors">
             Sign up
           </Link>

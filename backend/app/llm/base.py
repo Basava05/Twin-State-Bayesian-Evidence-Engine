@@ -23,7 +23,6 @@ from dataclasses import dataclass
 from typing import Any
 import json
 
-from app.core.config import get_settings
 from app.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -77,13 +76,28 @@ class LLMProvider(ABC):
             content = "\n".join(lines[1:-1]).strip()
 
         try:
-            return json.loads(content)
+            value = json.loads(content)
         except json.JSONDecodeError as e:
             logger.error(
                 "llm_json_parse_failed",
                 provider=self.provider_name,
                 model=self.model_name,
-                error=str(e),
-                content_preview=content[:200],
             )
-            raise ValueError(f"LLM returned invalid JSON: {e}") from e
+            raise ValueError("LLM returned invalid JSON") from e
+        if not isinstance(value, dict):
+            raise ValueError("LLM returned JSON other than an object")
+        return value
+
+
+class LLMUnavailableError(RuntimeError):
+    """The application has no configured generation provider."""
+
+
+class OfflineLLMProvider(LLMProvider):
+    """Signal unavailability without generating or returning invented data."""
+
+    provider_name = "offline"
+    model_name = "none"
+
+    async def complete(self, prompt: str, system: str | None = None) -> LLMResponse:
+        raise LLMUnavailableError("No usable language model provider is configured")

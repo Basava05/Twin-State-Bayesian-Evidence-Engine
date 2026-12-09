@@ -6,7 +6,7 @@ services:
     image: mongo:7.0
     container_name: food_intelligence_mongo
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     volumes:
       - mongo_data:/data/db
     environment:
@@ -24,7 +24,7 @@ services:
       dockerfile: Dockerfile
     container_name: food_intelligence_backend
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       MONGODB_URL: mongodb://mongodb:27017
       MONGODB_DB_NAME: food_intelligence
@@ -45,9 +45,9 @@ services:
       dockerfile: Dockerfile
     container_name: food_intelligence_frontend
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+      BACKEND_URL: http://backend:8000
     depends_on:
       - backend
     command: npm run dev
