@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Send, User, Bot, Sparkles } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+import { Send, User, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 
@@ -11,34 +11,49 @@ type Message = {
   content: string;
 };
 
+const CHAT_HISTORY_KEY = "chatHistory";
+const CHAT_HISTORY_EVENT = "chatHistoryChanged";
+const INITIAL_MESSAGES: Message[] = [{
+  id: "1",
+  role: "assistant",
+  content: "Hello! I'm your GutDetective. I've been monitoring your logged meals and symptoms. How can I help you today?",
+}];
+
+function subscribeToHistory(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHAT_HISTORY_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CHAT_HISTORY_EVENT, onChange);
+  };
+}
+
+function getHistorySnapshot() {
+  return localStorage.getItem(CHAT_HISTORY_KEY);
+}
+
+function parseMessages(saved: string | null): Message[] {
+  if (!saved) return INITIAL_MESSAGES;
+  try {
+    const value: unknown = JSON.parse(saved);
+    return Array.isArray(value) ? value : INITIAL_MESSAGES;
+  } catch {
+    return INITIAL_MESSAGES;
+  }
+}
+
+function appendMessage(message: Message) {
+  const messages = [...parseMessages(getHistorySnapshot()), message];
+  localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(messages));
+  window.dispatchEvent(new Event(CHAT_HISTORY_EVENT));
+}
+
 export default function ChatPage() {
-  const [isMounted, setIsMounted] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([{
-    id: "1",
-    role: "assistant",
-    content: "Hello! I'm your GutDetective. I've been monitoring your logged meals and symptoms. How can I help you today?",
-  }]);
+  const history = useSyncExternalStore(subscribeToHistory, getHistorySnapshot, () => null);
+  const messages = parseMessages(history);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const { token } = useAuth();
-
-  useEffect(() => {
-    setIsMounted(true);
-    const saved = localStorage.getItem("chatHistory");
-    if (saved) {
-      try {
-        setMessages(JSON.parse(saved));
-      } catch (e) {
-        console.error("Failed to parse chatHistory", e);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    if (isMounted) {
-      localStorage.setItem("chatHistory", JSON.stringify(messages));
-    }
-  }, [messages, isMounted]);
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,12 +65,12 @@ export default function ChatPage() {
       content: input.trim(),
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    appendMessage(userMessage);
     setInput("");
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8000/api/chat/", {
+      const response = await fetch("/api/chat", {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -76,7 +91,7 @@ export default function ChatPage() {
         content: data.response || "I received your message, but the response was empty.",
       };
       
-      setMessages((prev) => [...prev, assistantMessage]);
+      appendMessage(assistantMessage);
     } catch (error) {
       console.error(error);
       const errorMessage: Message = {
@@ -84,7 +99,7 @@ export default function ChatPage() {
         role: "assistant",
         content: "Sorry, I'm having trouble connecting to the backend right now.",
       };
-      setMessages((prev) => [...prev, errorMessage]);
+      appendMessage(errorMessage);
     } finally {
       setLoading(false);
     }

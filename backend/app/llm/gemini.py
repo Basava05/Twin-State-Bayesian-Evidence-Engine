@@ -4,21 +4,22 @@ Uses google-generativeai SDK.
 Temperature is kept low (0.1) for near-deterministic extraction outputs.
 """
 from app.llm.base import LLMProvider, LLMResponse
-from app.core.config import get_settings
+from app.core.config import Settings
 from app.core.logging import get_logger
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 import google.generativeai as genai
 
 logger = get_logger(__name__)
-settings = get_settings()
 
 
 class GeminiProvider(LLMProvider):
 
-    def __init__(self) -> None:
-        if not settings.gemini_api_key:
+    def __init__(self, settings: Settings) -> None:
+        api_key = settings.gemini_api_key.strip()
+        if not api_key:
             raise RuntimeError("GEMINI_API_KEY is not set in environment variables.")
-        genai.configure(api_key=settings.gemini_api_key)
+        self._model_name = settings.gemini_model
+        genai.configure(api_key=api_key)
         
         self._model = genai.GenerativeModel(
             model_name=settings.gemini_model,
@@ -34,7 +35,7 @@ class GeminiProvider(LLMProvider):
 
     @property
     def model_name(self) -> str:
-        return settings.gemini_model
+        return self._model_name
 
     @retry(
         stop=stop_after_attempt(3),

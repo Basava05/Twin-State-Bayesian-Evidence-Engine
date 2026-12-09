@@ -30,35 +30,41 @@ export default function AdminDashboard() {
   const [loadingData, setLoadingData] = useState(true);
 
   useEffect(() => {
-    if (!isLoading) {
-      if (!user) {
-        router.push("/login");
-      } else if (!user.is_admin) {
-        router.push("/");
-      } else {
-        fetchAdminData();
-      }
+    if (isLoading) return;
+    if (!user) {
+      router.replace("/login");
+      return;
     }
-  }, [user, isLoading, router]);
-
-  const fetchAdminData = async () => {
+    if (!user.is_admin) {
+      router.replace("/");
+      return;
+    }
     if (!token) return;
-    try {
-      const [statsRes, usersRes] = await Promise.all([
-        fetch("http://localhost:8000/api/admin/stats", { headers: { Authorization: `Bearer ${token}` } }),
-        fetch("http://localhost:8000/api/admin/users", { headers: { Authorization: `Bearer ${token}` } })
-      ]);
 
-      if (statsRes.ok && usersRes.ok) {
-        setStats(await statsRes.json());
-        setUsers(await usersRes.json());
+    const controller = new AbortController();
+    const headers = { Authorization: `Bearer ${token}` };
+    async function fetchAdminData() {
+      try {
+        const [statsRes, usersRes] = await Promise.all([
+          fetch("/api/admin/stats", { headers, signal: controller.signal }),
+          fetch("/api/admin/users", { headers, signal: controller.signal }),
+        ]);
+        if (statsRes.ok && usersRes.ok) {
+          const [nextStats, nextUsers] = await Promise.all([statsRes.json(), usersRes.json()]);
+          if (!controller.signal.aborted) {
+            setStats(nextStats);
+            setUsers(nextUsers);
+          }
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) console.error("Failed to fetch admin data", err);
+      } finally {
+        if (!controller.signal.aborted) setLoadingData(false);
       }
-    } catch (err) {
-      console.error("Failed to fetch admin data", err);
-    } finally {
-      setLoadingData(false);
     }
-  };
+    void fetchAdminData();
+    return () => controller.abort();
+  }, [user, token, isLoading, router]);
 
   if (isLoading || loadingData) {
     return (

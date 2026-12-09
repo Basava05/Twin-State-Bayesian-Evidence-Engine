@@ -16,6 +16,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
 from app.core.logging import configure_logging, get_logger
+from app.core.startup import (
+    bootstrap_admin_if_needed,
+    reject_legacy_admin_passwords,
+    validate_startup_credentials,
+)
 from app.db.database import init_db, close_db
 
 settings = get_settings()
@@ -25,34 +30,21 @@ settings = get_settings()
 async def lifespan(app: FastAPI):
     """Application lifespan — startup and shutdown."""
     configure_logging()
-    logger = get_logger(__name__) # Trigger hot reload for .env change
+    logger = get_logger(__name__)
     logger.info("app_starting", version=settings.app_version, env=settings.app_env)
+    bootstrap = validate_startup_credentials(settings)
 
-    from app.db.models import User
-    from app.core.security import hash_password
-    
-    await init_db()
-    
-    # Create default admin if not exists
-    admin_email = "admin@example.com"
-    existing_admin = await User.find_one(User.email == admin_email)
-    if not existing_admin:
-        admin_user = User(
-            email=admin_email,
-            full_name="System Admin",
-            hashed_password=hash_password("admin123"),
-            is_admin=True,
-        )
-        await admin_user.insert()
-        logger.info("default_admin_created", email=admin_email)
-        
-    logger.info("app_ready")
-
-    yield  # Application runs here
-
-    await close_db()
-    logger.info("app_shutdown")
-
+    try:
+        await init_db()
+        if settings.is_production:
+            await reject_legacy_admin_passwords()
+        if await bootstrap_admin_if_needed(bootstrap):
+            logger.info("configured_admin_created")
+        logger.info("app_ready")
+        yield
+    finally:
+        await close_db()
+        logger.info("app_shutdown")
 
 app = FastAPI(
     title=settings.app_name,

@@ -4,7 +4,7 @@ WORKDIR /app
 
 # Install dependencies
 COPY package.json package-lock.json* ./
-RUN npm install
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 # Copy the rest of the application
 COPY . .

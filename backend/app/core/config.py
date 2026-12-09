@@ -3,7 +3,7 @@ Application settings — updated for MongoDB.
 """
 from functools import lru_cache
 from typing import Literal
-from pydantic import field_validator
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -35,12 +35,14 @@ class Settings(BaseSettings):
     jwt_secret_key: str = "change-me"
     jwt_algorithm: str = "HS256"
     jwt_access_token_expire_minutes: int = 1440
+    bootstrap_admin_email: str | None = None
+    bootstrap_admin_password: SecretStr | None = None
 
     # ── LLM Provider ─────────────────────────────────────────────────────────
     llm_provider: Literal["gemini", "openai", "anthropic", "deepseek"] = "gemini"
 
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-1.5-flash-latest"
+    gemini_model: str = "gemini-3.8-flash"
     gemini_max_tokens: int = 8192
     gemini_temperature: float = 0.1
 

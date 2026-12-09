@@ -18,7 +18,7 @@
 | ![Food Search & Ingredient Breakdown](./food_search_Image.jpg) | ![Gut Health Insights Dashboard for User 2](./insight_image_of_user_2.jfif) |
 | *Deconstructs composite dishes into raw ingredients, allergens, and nutritional profiles in real time.* | *Visualizes Bayesian trigger probabilities, credible intervals, and evidence exposure counts.* |
 
-### 3. Grounded Zero-Hallucination AI Chat (User 2)
+### 3. Evidence-Grounded AI Chat (User 2)
 
 ![AI Chat Summary & Grounded RAG](./ai_Chat_Summary_for_user2.jfif)
 
@@ -60,10 +60,10 @@ Traditional food-symptom logging applications suffer from four foundational flaw
 - Tracks pairwise co-occurrence frequencies (`co_occurring_counts`) across all meal events.
 - Employs dynamic logging density and baseline reaction rates to suppress false positives caused by shared curry bases or habitual staple pairings.
 
-### 4. Zero-Hallucination Grounded RAG Architecture
+### 4. Evidence-Grounded RAG Architecture
 
-- LLM inference is strictly constrained: the model is forbidden from drawing upon generic training data for health advice.
-- Prompts enforce strict retrieval of the user's mathematically computed `IngredientEvidence` records. If statistical evidence is insufficient, the system explicitly answers: *"Insufficient evidence logged to establish a correlation."*
+- Chat asks the configured model to explain the user's computed `IngredientEvidence` records. Grounding reduces unsupported claims but does not guarantee model accuracy.
+- When the evidence engine reports insufficient data, the explanation step returns a deterministic response. If the configured model is unavailable, it can also fall back to the stored evidence.
 
 ---
 
@@ -272,7 +272,10 @@ Ensure Docker Desktop is installed and running:
 git clone https://github.com/Basava05/Twin-State-Bayesian-Evidence-Engine.git
 cd Twin-State-Bayesian-Evidence-Engine
 
-# 2. Build and start all services
+# 2. Create a local environment file only if one does not exist
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+
+# 3. Build and start all services
 docker compose up --build
 ```
 
@@ -289,7 +292,7 @@ docker compose up --build
 Ensure MongoDB is running locally on port `27017` (or provide your MongoDB Atlas cloud URI in `.env`):
 
 ```powershell
-docker run -d --name food_mongo -p 27017:27017 mongo:7.0
+docker run -d --name food_mongo -p 127.0.0.1:27017:27017 mongo:7.0
 ```
 
 #### 2. Configure Backend
@@ -305,7 +308,8 @@ python -m venv venv
 pip install -r requirements.txt
 
 # Configure environment variables
-cp .env.example .env     # Ensure MONGODB_URL and GEMINI_API_KEY are set
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+# Review MONGODB_URL. GEMINI_API_KEY is optional for offline evidence chat.
 ```
 
 #### 3. Seed Knowledge Base & Ingest Data
@@ -317,8 +321,6 @@ python -m data_pipeline.ingest_indb
 # Heal missing ingredient decompositions
 python -m data_pipeline.heal_food_ingredients
 
-# (Optional) Inject synthetic benchmark user with 30-day meal/symptom history
-python scripts/inject_synthetic_user.py
 ```
 
 #### 4. Launch Backend API Server
@@ -339,14 +341,11 @@ Navigate to **[http://localhost:3000](http://localhost:3000)**.
 
 ---
 
-## 🔑 Default Credentials
+## 🔑 Accounts and deployment
 
-The application auto-seeds a system administrator account on initial startup:
+Register a normal account on the [Sign Up page](http://localhost:3000/signup). New installations do not create an administrator unless `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` are explicitly set. Remove those environment variables after provisioning and keep existing administrator credentials out of source control. An old administrator using the legacy demo password must be secured or removed before production startup; local upgrades do not silently change or delete accounts.
 
-- **Email**: `admin@example.com`
-- **Password**: `admin123`
-
-*(You can also register a new personal account on the [Sign Up page](http://localhost:3000/signup).)*
+For deployment, set `APP_ENV=production`, a unique random `JWT_SECRET_KEY`, and the frontend server’s `BACKEND_URL` to the backend base URL before building Next.js. Browser requests use the same-origin `/api` proxy. Do not expose MongoDB directly to the internet. For live chat, set `GEMINI_API_KEY` and a supported `GEMINI_MODEL` in the backend environment. If an older local `.env` still specifies Gemini 1.5, update that setting to a model supported by your key, such as `gemini-3.8-flash`, then restart the backend.
 
 ---
 
@@ -368,13 +367,17 @@ The application auto-seeds a system administrator account on initial startup:
 
 ## 🧪 Benchmark Evaluation (10 Synthetic Personas)
 
-To validate statistical robustness without violating patient privacy, the engine was tested against 10 synthetic user archetypes (`synthetic_10_users.json`) covering challenging edge cases:
+The benchmark design uses 10 synthetic user archetypes. The full `synthetic_10_users.json` dataset is not tracked in this checkout, so the 10-user study cannot be reproduced from this repo alone. Scenarios include:
 
 1. **Clean Single Trigger**: Isolated ingredient sensitivity (e.g., lactose in paneer).
 2. **Strict Collinearity**: Inseparable ingredient pairs (e.g., chickpea + chole masala) to evaluate confounding resolution.
 3. **Sparse / Under-Logged**: Irregular diary keeping to test Bayesian credible interval widening.
 4. **Symptom-Only Logging Bias**: Users who only record meals when feeling distress.
 5. **Multi-Symptom / Delayed Response**: Non-linear latency windows between meal ingestion and symptom onset.
+
+Compare lookback settings on the same versioned synthetic histories, using a fresh disposable database for each run and recording `EVIDENCE_LOOKBACK_HOURS`. The default is six hours for **new** automatically linked symptoms, not a clinical cutoff. Existing saved links are not silently reclassified when the setting changes. **Do not run `backend/scripts/inject_synthetic_user.py` against an existing database: the legacy importer deletes records before importing.**
+
+Run automated backend checks from `backend` with `python -m pytest -q`. The legacy scripts are not part of the test suite.
 
 ---
 

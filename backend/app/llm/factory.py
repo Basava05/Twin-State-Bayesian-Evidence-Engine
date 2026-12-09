@@ -1,13 +1,15 @@
 """
 LLM provider registry and factory.
 Import get_llm_provider() everywhere you need an LLM instance.
-Switching providers is a single env var change: LLM_PROVIDER=openai
+Use LLM_PROVIDER=gemini and set GEMINI_API_KEY to enable generation.
+Without a configured provider, chat summarizes evidence without model generation.
 """
 from functools import lru_cache
-from app.llm.base import LLMProvider
+from app.llm.base import LLMProvider, OfflineLLMProvider
 from app.core.config import get_settings
+from app.core.logging import get_logger
 
-settings = get_settings()
+logger = get_logger(__name__)
 
 
 @lru_cache(maxsize=1)
@@ -16,24 +18,12 @@ def get_llm_provider() -> LLMProvider:
     Returns the active LLM provider based on LLM_PROVIDER env var.
     Cached — only one instance created per application lifecycle.
     """
-    provider = settings.llm_provider
+    settings = get_settings()
 
-    if provider == "gemini":
+    if settings.llm_provider == "gemini" and settings.gemini_api_key.strip():
         from app.llm.gemini import GeminiProvider
-        return GeminiProvider()
+        return GeminiProvider(settings)
 
-    elif provider == "openai":
-        # Placeholder — implement OpenAIProvider when needed
-        raise NotImplementedError(
-            "OpenAI provider is not yet implemented. "
-            "Set LLM_PROVIDER=gemini to use Gemini Flash."
-        )
-
-    elif provider == "anthropic":
-        raise NotImplementedError("Anthropic provider is not yet implemented.")
-
-    elif provider == "deepseek":
-        raise NotImplementedError("DeepSeek provider is not yet implemented.")
-
-    else:
-        raise ValueError(f"Unknown LLM provider: {provider!r}. Valid: gemini, openai, anthropic, deepseek")
+    reason = "missing_api_key" if settings.llm_provider == "gemini" else "unsupported_provider"
+    logger.info("llm_provider_offline", provider=settings.llm_provider, reason=reason)
+    return OfflineLLMProvider()

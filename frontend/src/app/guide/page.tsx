@@ -45,7 +45,7 @@ export default function GuidePage() {
                 <strong>Search First:</strong> Always verify if the food you ate exists in our database first. If it does, add it! Our database knows exactly what ingredients are inside.
               </li>
               <li>
-                <strong>Close Matches:</strong> If your exact food isn't there, we highly recommend adding a similar food from our database that shares the same ingredients.
+                <strong>Close Matches:</strong> If your exact food isn&apos;t there, we highly recommend adding a similar food from our database that shares the same ingredients.
               </li>
               <li>
                 <strong>Completely Different Foods:</strong> If the food is completely different and not in our database, you can log it manually. <em>Note: Manual entries might not have full ingredient breakdowns, which makes it harder for the engine to track the hidden culprits. Always try to find a match if possible!</em>
@@ -66,8 +66,8 @@ export default function GuidePage() {
             </p>
             <div className="bg-primary/10 p-4 rounded-xl border border-primary/20">
               <ul className="list-disc pl-6 space-y-2">
-                <li>Please <strong>do not</strong> send messages like "Hi", "Hello", or "Thank you".</li>
-                <li>Simply type the <strong>name of the food</strong> you want to check (for example: "pizza" or "sambar").</li>
+                <li>Please <strong>do not</strong> send messages like &quot;Hi&quot;, &quot;Hello&quot;, or &quot;Thank you&quot;.</li>
+                <li>Simply type the <strong>name of the food</strong> you want to check (for example: &quot;pizza&quot; or &quot;sambar&quot;).</li>
                 <li>Do not type individual ingredient names, just send the food name.</li>
               </ul>
             </div>
@@ -82,7 +82,7 @@ export default function GuidePage() {
           <h2 className="text-2xl font-bold mb-4">4. Need More Help?</h2>
           <div className="space-y-3 text-muted-foreground leading-relaxed">
             <p>
-              If the mathematical results, percentages, or evidence scores provided by the dashboard seem a bit difficult to understand, don't worry!
+              If the mathematical results, percentages, or evidence scores provided by the dashboard seem a bit difficult to understand, don&apos;t worry!
             </p>
             <p>
               We recommend taking a screenshot or copying the text and asking an AI like <strong>ChatGPT</strong>, <strong>Gemini</strong>, or <strong>Claude</strong> to explain it to you in simpler terms. They are great at breaking down complex numbers into easy-to-read summaries.

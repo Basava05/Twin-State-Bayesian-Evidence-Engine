@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Save, User, Bell, Database, Check } from "lucide-react";
 
 import { useAuth } from "@/context/AuthContext";
-import { useEffect } from "react";
 
 export default function SettingsPage() {
   const { user, token, updateUser, logout } = useAuth();
@@ -12,21 +11,13 @@ export default function SettingsPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [diet, setDiet] = useState("none");
+  const [draft, setDraft] = useState<Partial<{ firstName: string; lastName: string; email: string; diet: string }>>({});
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (user) {
-      const parts = user.full_name.split(" ");
-      setFirstName(parts[0] || "");
-      setLastName(parts.slice(1).join(" ") || "");
-      setEmail(user.email);
-      setDiet(user.profile?.diet_type || "none");
-    }
-  }, [user]);
+  const parts = user?.full_name.split(" ") ?? [];
+  const firstName = draft.firstName ?? parts[0] ?? "";
+  const lastName = draft.lastName ?? parts.slice(1).join(" ");
+  const email = draft.email ?? user?.email ?? "";
+  const diet = draft.diet ?? user?.profile?.diet_type ?? "none";
 
   const handleSave = async () => {
     if (!token) return;
@@ -34,7 +25,7 @@ export default function SettingsPage() {
     setError("");
     
     try {
-      const res = await fetch("http://localhost:8000/api/users/me", {
+      const res = await fetch("/api/users/me", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -50,13 +41,14 @@ export default function SettingsPage() {
       if (res.ok) {
         const data = await res.json();
         updateUser(data);
+        setDraft({});
         setSaved(true);
         setTimeout(() => setSaved(false), 3000);
       } else {
         const err = await res.json();
         setError(err.detail || "Failed to update profile");
       }
-    } catch (e) {
+    } catch {
       setError("An error occurred");
     } finally {
       setIsSaving(false);
@@ -66,7 +58,7 @@ export default function SettingsPage() {
   const handleExport = async () => {
     if (!token) return;
     try {
-      const res = await fetch("http://localhost:8000/api/users/export", {
+      const res = await fetch("/api/users/export", {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -82,7 +74,7 @@ export default function SettingsPage() {
       } else {
         alert("Failed to export data.");
       }
-    } catch (e) {
+    } catch {
       alert("Error exporting data.");
     }
   };
@@ -93,7 +85,7 @@ export default function SettingsPage() {
       return;
     }
     try {
-      const res = await fetch("http://localhost:8000/api/users/delete-account", {
+      const res = await fetch("/api/users/delete-account", {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -103,7 +95,7 @@ export default function SettingsPage() {
       } else {
         alert("Failed to delete account.");
       }
-    } catch (e) {
+    } catch {
       alert("Error deleting account.");
     }
   };
@@ -157,7 +149,7 @@ export default function SettingsPage() {
                     <input 
                       type="text" 
                       value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
+                      onChange={(e) => setDraft({ ...draft, firstName: e.target.value })}
                       className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-foreground transition-colors"
                     />
                   </div>
@@ -166,7 +158,7 @@ export default function SettingsPage() {
                     <input 
                       type="text" 
                       value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
+                      onChange={(e) => setDraft({ ...draft, lastName: e.target.value })}
                       className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-foreground transition-colors"
                     />
                   </div>
@@ -177,7 +169,7 @@ export default function SettingsPage() {
                   <input 
                     type="email" 
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => setDraft({ ...draft, email: e.target.value })}
                     className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-foreground transition-colors"
                   />
                 </div>
@@ -186,7 +178,7 @@ export default function SettingsPage() {
                   <label className="block text-sm font-medium text-muted-foreground mb-2">Dietary Restrictions</label>
                   <select 
                     value={diet}
-                    onChange={(e) => setDiet(e.target.value)}
+                    onChange={(e) => setDraft({ ...draft, diet: e.target.value })}
                     className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-foreground transition-colors appearance-none"
                   >
                     <option value="none">None</option>

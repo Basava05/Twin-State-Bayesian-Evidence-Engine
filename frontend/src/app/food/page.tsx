@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Search, ChevronRight, Apple, ArrowLeft, Info } from "lucide-react";
+import { Search, ChevronRight, Apple, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 type FoodResult = {
@@ -13,7 +13,18 @@ type FoodResult = {
   fat: number;
   carbs: number;
   fibre: number;
-  ingredients: any[];
+  ingredients: { ingredient_name: string }[];
+};
+
+type FoodApiResult = {
+  id?: string;
+  _id?: string;
+  canonical_name?: string;
+  name?: string;
+  category?: string;
+  cuisine?: string;
+  nutrition?: Partial<Record<"calories_kcal" | "protein_g" | "fat_g" | "carbs_g" | "fibre_g", number>>;
+  ingredients?: FoodResult["ingredients"];
 };
 
 export default function FoodPage() {
@@ -25,24 +36,23 @@ export default function FoodPage() {
   const { token } = useAuth();
 
   useEffect(() => {
-    if (!query.trim()) {
-      setFoods([]);
-      return;
-    }
+    if (!query.trim() || !token) return;
+    const controller = new AbortController();
 
     const timer = setTimeout(async () => {
-      if (!token) return;
       setLoading(true);
       try {
         const res = await fetch(`/api/food/search?q=${encodeURIComponent(query.trim())}`, {
           headers: {
             Authorization: `Bearer ${token}`
-          }
+          },
+          signal: controller.signal,
         });
-        const data = await res.json();
-        if (data.results) {
-          setFoods(data.results.map((f: any) => ({
-            id: f.id || f._id,
+        if (!res.ok) return;
+        const data: { results?: FoodApiResult[] } = await res.json();
+        if (data.results && !controller.signal.aborted) {
+          setFoods(data.results.map((f) => ({
+            id: f.id || f._id || f.canonical_name || f.name || "",
             name: f.canonical_name || f.name || "Unknown",
             category: f.category || f.cuisine || "General",
             calories: f.nutrition?.calories_kcal || 0,
@@ -54,13 +64,16 @@ export default function FoodPage() {
           })));
         }
       } catch (err) {
-        console.error(err);
+        if (!controller.signal.aborted) console.error(err);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }, 300);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query, token]);
 
   const handleSelect = (food: FoodResult) => {
@@ -84,6 +97,8 @@ export default function FoodPage() {
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
+              setFoods([]);
+              setLoading(false);
               setShowSuggestions(true);
               if (selectedFood) setSelectedFood(null);
             }}
@@ -119,7 +134,7 @@ export default function FoodPage() {
               ))}
               
               {!loading && foods.length === 0 && (
-                <div className="p-4 text-center text-muted-foreground">No foods found matching "{query}"</div>
+                <div className="p-4 text-center text-muted-foreground">No foods found matching &quot;{query}&quot;</div>
               )}
             </div>
           )}

@@ -1,41 +1,43 @@
 "use client";
 
-import { Activity, AlertTriangle, CheckCircle, TrendingUp } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import type { Dashboard } from "@/lib/dashboard";
 
-const API_URL = "http://localhost:8000/api";
+const API_URL = "/api";
 
 export default function InsightsPage() {
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<Dashboard | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const { token } = useAuth();
+  const { token, isLoading } = useAuth();
 
   useEffect(() => {
+    const controller = new AbortController();
     async function fetchData() {
       if (!token) return;
       try {
         const res = await fetch(`${API_URL}/insights/dashboard`, {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
         });
-        const json = await res.json();
-        setData(json);
+        if (res.ok) setData(await res.json());
       } catch (err) {
-        console.error(err);
+        if (!controller.signal.aborted) console.error(err);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }
-    fetchData();
-  }, []);
+    void fetchData();
+    return () => controller.abort();
+  }, [token]);
 
-  if (loading) {
+  if (isLoading || (token && loading)) {
     return <div className="p-8 text-center text-muted-foreground">Loading insights...</div>;
   }
 
   const { today, insights } = data || { today: {}, insights: {} };
-  const healthScore = today?.digestive_score ?? 100;
   const mealsCount = today?.meals_count ?? 0;
   const symptomsCount = today?.symptoms_count ?? 0;
   const topOffenders = insights?.caution_ingredients || [];
@@ -47,7 +49,7 @@ export default function InsightsPage() {
       <div className="glass p-8 rounded-2xl border border-white/10">
         <h1 className="text-3xl font-bold mb-2">Gut Health Insights</h1>
         <p className="text-muted-foreground">
-          Based on your logged meals and symptoms over the last 30 days.
+          Based on your logged history. The meal and symptom cards show the last 24 hours.
         </p>
       </div>
 
@@ -57,8 +59,8 @@ export default function InsightsPage() {
             <h3 className="text-sm font-medium text-primary">Evidence Count</h3>
             <Activity className="text-primary" size={20} />
           </div>
-          <div className="text-4xl font-bold text-primary">{mealsCount}</div>
-          <p className="text-xs text-primary/70 mt-2">Meals Logged</p>
+          <div className="text-4xl font-bold text-primary">{insights?.total_evidence_records ?? 0}</div>
+          <p className="text-xs text-primary/70 mt-2">Ingredients tracked</p>
         </div>
 
         <div className="glass p-6 rounded-2xl border border-white/10">
@@ -67,7 +69,7 @@ export default function InsightsPage() {
             <CheckCircle className="text-emerald-400" size={20} />
           </div>
           <div className="text-4xl font-bold">{mealsCount}</div>
-          <p className="text-xs text-muted-foreground mt-2">Today</p>
+          <p className="text-xs text-muted-foreground mt-2">Last 24 hours</p>
         </div>
 
         <div className="glass p-6 rounded-2xl border border-white/10">
@@ -76,21 +78,21 @@ export default function InsightsPage() {
             <AlertTriangle className="text-rose-400" size={20} />
           </div>
           <div className="text-4xl font-bold">{symptomsCount}</div>
-          <p className="text-xs text-muted-foreground mt-2">Today</p>
+          <p className="text-xs text-muted-foreground mt-2">Last 24 hours</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="glass p-6 rounded-2xl border border-white/10">
-          <h2 className="text-xl font-bold mb-6">Top Offenders (Twin-State Engine)</h2>
+          <h2 className="text-xl font-bold mb-6">Ingredients to Watch</h2>
           <div className="space-y-4">
             {topOffenders.length === 0 ? (
-              <div className="text-sm text-muted-foreground">Not enough data to determine offenders. Log more meals!</div>
+              <div className="text-sm text-muted-foreground">No elevated ingredient associations to show.</div>
             ) : (
-              topOffenders.map((item: any, idx: number) => (
+              topOffenders.map((item, idx: number) => (
                 <div key={idx} className="flex items-center justify-between p-4 bg-black/20 rounded-xl">
                   <span className="font-medium">{item.ingredient_name}</span>
-                  <span className="text-rose-400 text-sm font-bold">{Math.round(item.reaction_rate * 100)}% Evidence</span>
+                  <span className="text-rose-400 text-sm font-bold">{Math.round(item.reaction_rate * 100)}% estimated association</span>
                 </div>
               ))
             )}
@@ -103,7 +105,7 @@ export default function InsightsPage() {
             {safeIngredients.length === 0 ? (
               <div className="text-sm text-muted-foreground">Not enough safe ingredients verified yet.</div>
             ) : (
-              safeIngredients.map((item: any, idx: number) => (
+              safeIngredients.map((item, idx: number) => (
                 <div key={idx} className="flex items-center justify-between p-4 bg-black/20 rounded-xl">
                   <span className="font-medium">{item.ingredient_name}</span>
                   <span className="text-emerald-400 text-sm font-bold">Verified Safe</span>
@@ -119,7 +121,7 @@ export default function InsightsPage() {
             {insufficientData.length === 0 ? (
               <div className="text-sm text-muted-foreground">No ingredients missing data currently.</div>
             ) : (
-              insufficientData.map((item: any, idx: number) => (
+              insufficientData.map((item, idx: number) => (
                 <div key={idx} className="flex items-center justify-between p-4 bg-black/20 rounded-xl">
                   <span className="font-medium">{item.ingredient_name}</span>
                   <span className="text-yellow-400/80 text-sm font-bold">Insufficient Data</span>

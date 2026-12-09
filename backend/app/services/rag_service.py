@@ -29,6 +29,7 @@ from app.evidence.engine import (
     compute_evidence, generate_recommendation_text,
     is_red_flag_symptom, EvidenceRecord
 )
+from app.llm.base import OfflineLLMProvider
 from app.llm.factory import get_llm_provider
 from app.services.chat_explanation import explain_chat_evidence
 from app.core.logging import get_logger
@@ -126,20 +127,36 @@ class RAGService:
         extraction_system = (PROMPTS_DIR / "extraction_v1.txt").read_text()
         extraction_prompt = f"Extract food and symptom entities from:\n{message}"
 
+        offline = isinstance(llm, OfflineLLMProvider)
         extracted = {}
-        try:
-            extracted = await llm.extract_json(extraction_prompt, system=extraction_system)
-        except (ValueError, Exception) as e:
-            logger.warning("extraction_failed", error=str(e))
+        if not offline:
+            try:
+                extracted = await llm.extract_json(extraction_prompt, system=extraction_system)
+            except Exception as exc:
+                # Provider exception messages can contain parts of the request.
+                logger.warning("extraction_failed", error_type=type(exc).__name__)
 
-        mentioned_foods = [m.get("food_name", "") for m in extracted.get("meals", []) if m.get("food_name")]
-        mentioned_symptoms = [s.get("symptom_name", "") for s in extracted.get("symptoms", []) if s.get("symptom_name")]
+        def extracted_names(group: str, field: str) -> list[str]:
+            values = extracted.get(group) if isinstance(extracted, dict) else None
+            if not isinstance(values, list):
+                return []
+            return [
+                value.strip()
+                for entry in values
+                if isinstance(entry, dict)
+                and isinstance(value := entry.get(field), str)
+                and value.strip()
+            ]
+
+        mentioned_foods = extracted_names("meals", "food_name")
+        mentioned_symptoms = extracted_names("symptoms", "symptom_name")
 
         # ── Regex fallback: if LLM extraction returned nothing, try pattern matching ──
         if not mentioned_foods and not mentioned_symptoms:
             import re
             # Common question patterns about food
             food_patterns = [
+                r"^what\s+does\s+my\s+(?:food\s+)?log\s+say\s+about\s+(.+?)(?:\?|$)",
                 r"(?:can\s+i\s+eat|is\s+|should\s+i\s+(?:eat|have|try)|what\s+about|tell\s+me\s+about|how\s+(?:is|about))\s+(.+?)(?:\?|$|for\s+me)",
                 r"(?:had|ate|eaten|having)\s+(.+?)(?:\s+(?:for|at|in|this|today|yesterday)|$|\?|\.)",
                 r"^(.+?)(?:\s+(?:safe|ok|okay|good|bad)\s*(?:for\s+me)?)\s*\??$",
@@ -151,7 +168,7 @@ class RAGService:
                     food_name = match.group(1).strip().rstrip("?.,! ")
                     if food_name and len(food_name) > 1:
                         mentioned_foods = [food_name]
-                        logger.info("regex_fallback_extracted", food=food_name)
+                        logger.info("regex_fallback_extracted")
                         break
 
         if not mentioned_foods and not mentioned_symptoms:
@@ -191,6 +208,8 @@ class RAGService:
                     "Try asking about a specific food (e.g., 'Can I eat idli?') "
                     "or tell me about symptoms you're experiencing."
                 )
+            if offline:
+                fallback_msg = "AI text generation is not configured. " + fallback_msg
             
             assistant_msg = ChatMessage(
                 session_id=session.id, 
@@ -222,7 +241,10 @@ class RAGService:
         evidence_records: list[EvidenceRecord] = []
         foods_checked: list[dict] = []
         co_occurrence_warnings: list[str] = []
-        limitations: list[str] = []
+        limitations: list[str] = (
+            ["AI text generation is not configured; this is a summary of stored evidence only."]
+            if offline else []
+        )
 
         from app.services.food_service import FoodService
         food_service = FoodService()
