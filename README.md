@@ -1,6 +1,7 @@
 # 🌿 Personal Gut Health Tracker & Evidence Engine
 
 > **Twin-State Bayesian Evidence Engine for Personalized Ingredient-Level Food-Symptom Correlation with Explainable RAG-Grounded Recommendations**
+
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.111.0-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14_App_Router-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-7.0_%7C_Beanie-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
@@ -10,26 +11,6 @@
 
 ---
 
-## 📑 Research & Academic Publication
-
-This repository contains the complete implementation, database pipelines, Bayesian evidence engine, and user interface for the academic research paper:
-
-> **"Twin-State Bayesian Evidence Engine for Personalized Ingredient-Level Food-Symptom Correlation with Explainable RAG-Grounded Recommendations"**  
-> **Author**: Basava S H  
-> **Affiliation**: Department of Computer Science & Engineering, Ramaiah Institute of Technology, Bengaluru, India  
-> **Contact**: `basavabasava5585@gmail.com`  
-
-### IEEE Initial Submission
-The manuscript has been submitted for peer review to an IEEE Conference.
-
-![IEEE Initial Submission Confirmation](./iee_initial_submission.jpg)
-
-### IEEE Initial Submission Status
-Awaiting for Associate Editor (AE) Assignment.
-
-![IEEE Submission_Status](./iee_admin.jpg)
----
-
 ## 📸 System Showcase
 
 | **1. Regional Food Search & Atomic Deconstruction** | **2. Gut Health Insights Dashboard (User 2)** |
@@ -37,19 +18,24 @@ Awaiting for Associate Editor (AE) Assignment.
 | ![Food Search & Ingredient Breakdown](./food_search_Image.jpg) | ![Gut Health Insights Dashboard for User 2](./insight_image_of_user_2.jfif) |
 | *Deconstructs composite dishes into raw ingredients, allergens, and nutritional profiles in real time.* | *Visualizes Bayesian trigger probabilities, credible intervals, and evidence exposure counts.* |
 
-| **3. Grounded Zero-Hallucination AI Chat (User 2)** | **4. IEEE Conference Submission Confirmation** |
-|:---:|:---:|
-| ![AI Chat Summary & Grounded RAG](./ai_Chat_Summary_for_user2.jfif) | ![IEEE Initial Submission](./iee_initial_submission.jpg) |
-| *Retrieval-Augmented Generation that only answers using mathematically computed personal evidence.* | *Official submission confirmation of research paper to IEEE conference.* |
+### 3. Grounded Zero-Hallucination AI Chat (User 2)
+
+![AI Chat Summary & Grounded RAG](./ai_Chat_Summary_for_user2.jfif)
+
+*Retrieval-Augmented Generation that only answers using mathematically computed personal evidence.*
 
 ---
 
 ## 💡 The Problem & Research Gap
 
 Traditional food-symptom logging applications suffer from four foundational flaws:
+
 1. **The Composite Meal Dilemma**: When a user logs a dish (e.g., *Masala Dosa*, *Chicken Biryani*, or *Sambar*), they consume 8 to 15 distinct ingredients simultaneously. Standard tracking apps treat the meal as an indivisible black box, unable to isolate whether the culprit was fermented batter, nightshades, alliums, or cooking oil.
+
 2. **Collinearity & Confounders**: In real-world diets, certain ingredients almost always co-occur (e.g., onion and garlic in curry bases; rice and lentils in South Indian cuisine). Naive statistical models falsely accuse harmless companion ingredients.
+
 3. **Reporting Bias & Spurious Correlations**: Users disproportionately log on days they feel unwell. Frequently eaten safe staples (like plain rice or water) correlate spuriously with symptom events.
+
 4. **Dangerous LLM Hallucinations**: Commercial generative AI chatbots guess diagnoses, fabricate food allergies, or prescribe restrictive elimination diets with false confidence.
 
 ---
@@ -57,19 +43,25 @@ Traditional food-symptom logging applications suffer from four foundational flaw
 ## 🔬 Core Novelties & Scientific Contributions
 
 ### 1. Atomic Ingredient Decomposition & Regional Alias Resolution
+
 - Employs the **INDB (Indian Nutrient Databank)** knowledge graph containing over 300 curated regional dishes and 170+ atomic ingredients.
 - Built-in phonetic and colloquial alias mapper translates vernacular dish names (e.g., *Mosaranna*, *Thayir Sadam*, *Daddojanam* → `Curd Rice`; *Saaru*, *Charu* → `Rasam`) before resolving into granular constituents.
 
 ### 2. Twin-State Bayesian Evidence Engine (Beta-Binomial Model)
+
 - Rather than calculating a single misleading correlation percentage, every ingredient exposure is evaluated as a conjugate Bayesian model:
+
   $$\text{Prior: } \text{Beta}(\alpha_0, \beta_0) \quad \xrightarrow{+\text{Exposures}, +\text{Reactions}} \quad \text{Posterior: } \text{Beta}(\alpha_0 + k, \beta_0 + n - k)$$
+
 - Generates **$95\%$ Credible Intervals** $[\theta_{\text{lower}}, \theta_{\text{upper}}]$. When data is thin, intervals widen transparently to reflect genuine uncertainty.
 
 ### 3. Co-Occurrence & Collinearity Disentanglement
+
 - Tracks pairwise co-occurrence frequencies (`co_occurring_counts`) across all meal events.
 - Employs dynamic logging density and baseline reaction rates to suppress false positives caused by shared curry bases or habitual staple pairings.
 
 ### 4. Zero-Hallucination Grounded RAG Architecture
+
 - LLM inference is strictly constrained: the model is forbidden from drawing upon generic training data for health advice.
 - Prompts enforce strict retrieval of the user's mathematically computed `IngredientEvidence` records. If statistical evidence is insufficient, the system explicitly answers: *"Insufficient evidence logged to establish a correlation."*
 
@@ -81,7 +73,7 @@ Traditional food-symptom logging applications suffer from four foundational flaw
 flowchart TD
     User([👤 User]) <-->|Next.js 14 Web App| FE[Frontend UI / Tailwind & Framer Motion]
     FE <-->|REST API / JWT Auth| BE[FastAPI Backend Server]
-    
+
     subgraph Data & Inference Engine
         BE -->|Alias & Decomposition| KG[(INDB Knowledge Base)]
         BE -->|Semantic Embeddings| EMB[Sentence-Transformers all-MiniLM-L6-v2]
@@ -140,7 +132,7 @@ erDiagram
     %% Journal & Logging
     MealLog ||--o| Food : references
     SymptomLog }|--o{ MealLog : links_to
-    
+
     %% Twin-State Evidence Engine
     IngredientEvidence ||--|| Ingredient : tracks
 
@@ -259,6 +251,7 @@ erDiagram
 ```
 
 The system is powered by MongoDB collections structured via Beanie ODM models:
+
 - **`User`**: User credentials (bcrypt), profile preferences, dietary restrictions, admin flags.
 - **`Food`**: Canonical names, dialectal aliases, regional cuisine, embedded `FoodIngredientEntry` list, and nutritional macros per 100g.
 - **`Ingredient`**: Atomic ingredients with biochemical classification flags (`is_dairy`, `is_gluten`, `is_fermented`, `is_nightshade`, `is_allium`, `is_high_oil`).
@@ -282,6 +275,7 @@ cd Twin-State-Bayesian-Evidence-Engine
 # 2. Build and start all services
 docker compose up --build
 ```
+
 - **Frontend**: [http://localhost:3000](http://localhost:3000)
 - **Backend API**: [http://localhost:8000](http://localhost:8000)
 - **Interactive Swagger Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
@@ -291,12 +285,15 @@ docker compose up --build
 ### Option 2: Local Manual Setup
 
 #### 1. Start MongoDB
+
 Ensure MongoDB is running locally on port `27017` (or provide your MongoDB Atlas cloud URI in `.env`):
+
 ```powershell
 docker run -d --name food_mongo -p 27017:27017 mongo:7.0
 ```
 
 #### 2. Configure Backend
+
 ```powershell
 cd backend
 
@@ -312,6 +309,7 @@ cp .env.example .env     # Ensure MONGODB_URL and GEMINI_API_KEY are set
 ```
 
 #### 3. Seed Knowledge Base & Ingest Data
+
 ```powershell
 # Ingest INDB foods, ingredients, recipes, and semantic embeddings
 python -m data_pipeline.ingest_indb
@@ -324,16 +322,19 @@ python scripts/inject_synthetic_user.py
 ```
 
 #### 4. Launch Backend API Server
+
 ```powershell
 uvicorn app.main:app --reload --port 8000
 ```
 
 #### 5. Launch Frontend (In a separate terminal)
+
 ```powershell
 cd frontend
 npm install
 npm run dev
 ```
+
 Navigate to **[http://localhost:3000](http://localhost:3000)**.
 
 ---
@@ -341,6 +342,7 @@ Navigate to **[http://localhost:3000](http://localhost:3000)**.
 ## 🔑 Default Credentials
 
 The application auto-seeds a system administrator account on initial startup:
+
 - **Email**: `admin@example.com`
 - **Password**: `admin123`
 
@@ -367,6 +369,7 @@ The application auto-seeds a system administrator account on initial startup:
 ## 🧪 Benchmark Evaluation (10 Synthetic Personas)
 
 To validate statistical robustness without violating patient privacy, the engine was tested against 10 synthetic user archetypes (`synthetic_10_users.json`) covering challenging edge cases:
+
 1. **Clean Single Trigger**: Isolated ingredient sensitivity (e.g., lactose in paneer).
 2. **Strict Collinearity**: Inseparable ingredient pairs (e.g., chickpea + chole masala) to evaluate confounding resolution.
 3. **Sparse / Under-Logged**: Irregular diary keeping to test Bayesian credible interval widening.
@@ -383,5 +386,3 @@ To validate statistical robustness without violating patient privacy, the engine
 - **Disclaimer**: *Always consult a qualified gastroenterologist, physician, or registered dietitian before undertaking dietary eliminations.*
 
 ---
-
-
