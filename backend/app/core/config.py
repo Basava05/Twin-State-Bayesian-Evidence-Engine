@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     app_name: str = "Food Intelligence Assistant"
     
     # Evidence Engine Configuration
-    evidence_lookback_hours: int = 48
+    evidence_lookback_hours: int = 6
 
     # ── Database (MongoDB) ───────────────────────────────────────────────────
     # Local:      mongodb://localhost:27017
